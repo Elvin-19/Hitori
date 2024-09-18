@@ -1,0 +1,6 @@
+# Ignore compiled binaries
+*.o
+
+# Ignore IDE files
+.vscode/
+
