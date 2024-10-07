@@ -21,7 +21,7 @@ TARGET = hitori
 # Phony targets
 .PHONY: all run clean
 
-full: clean all run
+full: clean all
 
 # Default target
 all: $(TARGET)
