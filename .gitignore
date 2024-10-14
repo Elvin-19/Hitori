@@ -4,3 +4,5 @@
 # Ignore IDE files
 .vscode/
 
+# Ignore executable
+hitori

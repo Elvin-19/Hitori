@@ -2,7 +2,8 @@
 CC = gcc
 
 # Compiler flags
-CFLAGS = -Iinclude -Wall -Wextra
+CFLAGS = -Wall -Wextra
+CPPFLAGS = -Iinclude
 
 # Directories
 SRC_DIR = src
@@ -31,7 +32,7 @@ $(TARGET):
 # Creating the binary files 
 	@make -C $(SRC_DIR)
 	@echo "Compiling the final target ..."
-	@$(CC) -o $@ $(OBJ_DIR)/*.o
+	@$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $(OBJ_DIR)/*.o
 	@echo "Compliation is complete"
 
 # Compile source files into object files
@@ -54,10 +55,6 @@ clean:
 	@echo "Cleaning is complete"
 
 help:
-	@echo "This Makefile generate the binary files of all the source files"
-	@echo "List of targets of the makefile (.c) : $(SRC)"
-	@echo "List of targets of the makefile (.o) : $(OBJ)"
-
 	@echo "Usage : make [COMMAND]"
 	@echo "By default the make command will do clean, all and run"
 	@echo "Command list :"

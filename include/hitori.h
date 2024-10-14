@@ -13,6 +13,8 @@
 #ifndef HITORIH
 #define HITORIH
 
+#include "grid.h"
+
 typedef struct configuration {
   int mode;
   bool verbose;

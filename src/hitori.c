@@ -1,9 +1,7 @@
 
 #include "../include/hitori.h"
 
-int
-main(int argc, char *argv[]) {
-
+void parameter_parser(int argc, char **argv) {
   // Option parser structure
   static struct option long_options[] = {
       {"help", no_argument, 0, 'h'},
@@ -11,7 +9,7 @@ main(int argc, char *argv[]) {
       {"output", required_argument, 0, 'o'},
       {"all", no_argument, 0, 'a'},
       {"unique", no_argument, 0, 'u'},
-      {"generate", required_argument, 0, 'g'}};
+      {"generate", optional_argument, 0, 'g'}};
 
   static int grid_size = 8;
 
@@ -23,7 +21,7 @@ main(int argc, char *argv[]) {
   int output_fd;
 
   // Parameter parser
-  while ((opt = getopt_long(argc, argv, "hvo:aug:", long_options,
+  while ((opt = getopt_long(argc, argv, "hvo:aug::", long_options,
                             &opt_index)) != -1) {
     switch (opt) {
     case 'h':
@@ -79,27 +77,50 @@ main(int argc, char *argv[]) {
 
   // Check the possible conflict between generation mode and "all" option
   if ((configuration.mode == GENERATION_MODE) && (configuration.all == true)) {
-    perror("The options all is incompatible with the generation mode");
+    perror("The option all is incompatible with the generation mode");
     exit(EXIT_FAILURE);
   }
 
   // Check the possible conflict between options verbose and output
   if ((configuration.output == true) && (configuration.verbose == true)) {
-    perror("The options verbose is incompatible with the option output");
+    perror("The option verbose is incompatible with the option output");
     exit(EXIT_FAILURE);
   }
 
+
   // Check that the last parameter is a file when in solver mode
   if (configuration.mode == SOLVER_MODE) {
-    int fdtemp;
+    if (argc < 2) {
+      fprintf(stderr, "Error : There is no input file\n");
+      exit(EXIT_FAILURE);
+    }
+    int fdtemp = -1;
     // trying to open the last element of argv to see if its a file or not
     if ((fdtemp = open(argv[argc - 1], O_RDONLY)) == -1) {
-      perror("The options all is incompatible with the generation mode");
+      perror("Cannot open the input file");
       exit(EXIT_FAILURE);
     } else {
       close(fdtemp);
     }
   }
+}
+
+int main(int argc, char *argv[]) {
+
+  parameter_parser(argc, argv);
+
+  //Testing the grid / grid_io
+  FILE *f ;
+  f = fopen("./src/test.txt", "r");
+  if (f == NULL) {
+    perror("Cannot open test file");
+    exit(EXIT_FAILURE);
+  }
+  grid_t grid;
+  file_parser(&grid, f);
+  grid_print(&grid, stdout);
+  grid_free(&grid);
+
 
   return 0;
 }

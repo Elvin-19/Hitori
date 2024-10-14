@@ -1,0 +1,76 @@
+
+#include "../include/grid.h"
+
+bool check_char(const char c) {
+    return ( ( (c >= '0') && (c <= '9') ) || ((c >= 'A') && (c <= 'F')) );
+}
+
+void file_parser(grid_t *grid, FILE *grid_file) {
+    char line[MAX_GRID_SIZE];
+    char c ;
+    int size = 0;
+    
+    
+    for (int i = 0; (c = (char) fgetc(grid_file)) != '\n'; i++) {
+        if ((c == '#' )) {
+            while ((c = (char) fgetc(grid_file)) != '\n');
+        }
+        if (check_char(c)){
+            line[size] = c;
+            size++;
+        }
+    }
+    printf("size = %d\n", size);
+
+    grid_allocate(grid, size);
+    for (int i = 0; i <= size; i++) {
+        grid->grid[0][i] = line[i];
+    }
+
+    int i = 1, j = 0 ;
+    do {
+        c = (char) fgetc(grid_file);
+        if(i == size) {
+            fprintf(stderr, "Invalid format in the file, to many lines\n");
+            grid_free(grid);
+            exit(EXIT_FAILURE);
+        }
+        if ((c == '#' ) && (j==0)) {
+            while ((c = (char) fgetc(grid_file)) != '\n');
+        }
+        else if (c == '\n') {
+            if (j==0) {
+                fprintf(stderr, "Invalid format in the line %d\n", i);
+                grid_free(grid);
+                exit(EXIT_FAILURE);
+            }
+            if ( (j > 0) && (j != (size)) ) {
+                fprintf(stderr, "Invalid size in the line %d\n", i);
+                grid_free(grid);
+                exit(EXIT_FAILURE);
+            }
+            else {
+                i++;
+                j = 0;
+            }
+        }
+        else if (check_char(c)) {
+            grid->grid[i][j] = c;
+            j++;
+        }
+        else if (c == ' ') {
+            continue;
+        }
+        else if (c == EOF) {
+            break;
+        }
+        else {
+            fprintf(stderr, "Invalid character '%c' in grid file\n", c);
+            grid_free(grid);
+            exit(EXIT_FAILURE);
+        }
+
+    }while(c != EOF );
+}
+
+
