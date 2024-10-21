@@ -1,76 +1,91 @@
 
-#include "../include/grid.h"
+#include "grid.h"
 
-bool check_char(const char c) {
-    return ( ( (c >= '0') && (c <= '9') ) || ((c >= 'A') && (c <= 'F')) );
+/**
+ * @brief Check if a given character is a valid character for the grid
+ * @param c The character to check
+ * @return true if the character is valid, false otherwise
+ */
+static bool check_char(const char c) {
+  return (((c >= '0') && (c <= '9')) || ((c >= 'a') && (c <= 'f')));
 }
 
+/**
+ * @brief Parse a file to fill a grid. This function will allocate the grid and check that the file
+ * respect a given format
+ * @param grid The grid to fill
+ * @param grid_file The file to parse
+ * @return void
+ */
 void file_parser(grid_t *grid, FILE *grid_file) {
-    char line[MAX_GRID_SIZE];
-    char c ;
-    int size = 0;
-    
-    
-    for (int i = 0; (c = (char) fgetc(grid_file)) != '\n'; i++) {
-        if ((c == '#' )) {
-            while ((c = (char) fgetc(grid_file)) != '\n');
-        }
-        if (check_char(c)){
-            line[size] = c;
-            size++;
-        }
+  char line[MAX_GRID_SIZE];
+  char c;
+  int size = 0;
+
+  for (int i = 0; (c = (char) fgetc(grid_file)) != '\n'; i++) {
+    if ((c == '#')) {
+      while ((c = (char) fgetc(grid_file)) != '\n')
+        ;
     }
-    printf("size = %d\n", size);
+    if (check_char(c)) {
+      line[size] = c;
+      size++;
+    }
+  }
 
-    grid_allocate(grid, size);
-    for (int i = 0; i <= size; i++) {
-        grid->grid[0][i] = line[i];
+  grid_allocate(grid, size);
+  for (int i = 0; i < size; i++) {
+    grid->grid[0][i] = 0x00;
+    set_value(0, i, grid, line[i]);
+    set_color(0, i, grid, GREY_COLOR);
+  }
+
+  int i = 1, j = 0;
+  do {
+    c = (char) fgetc(grid_file);
+    if (i == size) {
+      fprintf(stderr, "Invalid format in the file, to "
+                      "many lines\n");
+      grid_free(grid);
+      exit(EXIT_FAILURE);
+    }
+    if ((c == '#') && (j == 0)) {
+      while ((c = (char) fgetc(grid_file)) != '\n')
+        ;
+    }
+    else if (c == '\n') {
+      if (j == 0) {
+        fprintf(stderr, "Invalid format in the line %d\n", i);
+        grid_free(grid);
+        exit(EXIT_FAILURE);
+      }
+      if ((j > 0) && (j != (size))) {
+        fprintf(stderr, "Invalid size in the line %d\n", i);
+        grid_free(grid);
+        exit(EXIT_FAILURE);
+      }
+      else {
+        i++;
+        j = 0;
+      }
+    }
+    else if (check_char(c)) {
+      grid->grid[i][j] = 0x00;
+      set_value(i, j, grid, line[i]);
+      set_color(i, j, grid, GREY_COLOR);
+      j++;
+    }
+    else if (c == ' ') {
+      continue;
+    }
+    else if (c == EOF) {
+      break;
+    }
+    else {
+      fprintf(stderr, "Invalid character '%c' in grid file\n", c);
+      grid_free(grid);
+      exit(EXIT_FAILURE);
     }
 
-    int i = 1, j = 0 ;
-    do {
-        c = (char) fgetc(grid_file);
-        if(i == size) {
-            fprintf(stderr, "Invalid format in the file, to many lines\n");
-            grid_free(grid);
-            exit(EXIT_FAILURE);
-        }
-        if ((c == '#' ) && (j==0)) {
-            while ((c = (char) fgetc(grid_file)) != '\n');
-        }
-        else if (c == '\n') {
-            if (j==0) {
-                fprintf(stderr, "Invalid format in the line %d\n", i);
-                grid_free(grid);
-                exit(EXIT_FAILURE);
-            }
-            if ( (j > 0) && (j != (size)) ) {
-                fprintf(stderr, "Invalid size in the line %d\n", i);
-                grid_free(grid);
-                exit(EXIT_FAILURE);
-            }
-            else {
-                i++;
-                j = 0;
-            }
-        }
-        else if (check_char(c)) {
-            grid->grid[i][j] = c;
-            j++;
-        }
-        else if (c == ' ') {
-            continue;
-        }
-        else if (c == EOF) {
-            break;
-        }
-        else {
-            fprintf(stderr, "Invalid character '%c' in grid file\n", c);
-            grid_free(grid);
-            exit(EXIT_FAILURE);
-        }
-
-    }while(c != EOF );
+  } while (c != EOF);
 }
-
-

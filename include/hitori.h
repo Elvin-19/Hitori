@@ -17,6 +17,7 @@
 
 typedef struct configuration {
   int mode;
+  int generation_grid_size;
   bool verbose;
   bool all;
   bool unique;

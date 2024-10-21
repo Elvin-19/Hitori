@@ -1,7 +1,7 @@
 CC = gcc
 
 CFLAGS = -std=c11 -Wall -Wextra -g
-CPPFLAGS = -Iinclude
+CPPFLAGS = -I../include
 LDFLAGS = 
 
 

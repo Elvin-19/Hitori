@@ -7,14 +7,10 @@ CPPFLAGS = -Iinclude
 
 # Directories
 SRC_DIR = src
-INC_DIR = include
-DOC_DIR = doc
-TEST_DIR = tests
-OBJ_DIR = src
 
 # Source and Object files
 SRC = $(wildcard $(SRC_DIR)/*.c)
-OBJ = $(wildcard $(OBJ_DIR)/*.o)
+OBJ = $(wildcard $(SRC_DIR)/*.o)
 
 # Executable name
 TARGET = hitori
@@ -32,14 +28,11 @@ $(TARGET):
 # Creating the binary files 
 	@make -C $(SRC_DIR)
 	@echo "Compiling the final target ..."
-	@$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $(OBJ_DIR)/*.o
+	@$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $(SRC_DIR)/*.o
 	@echo "Compliation is complete"
 
 # Compile source files into object files
 $(OBJ): $(SRC)
-	
-	
-
 
 # Run the executable
 run: $(TARGET)
