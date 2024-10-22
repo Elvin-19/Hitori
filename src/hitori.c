@@ -1,4 +1,4 @@
-
+#ifndef TESTING
 #include "hitori.h"
 
 static configuration_t parameter_parser(int argc, char **argv) {
@@ -118,9 +118,11 @@ static configuration_t parameter_parser(int argc, char **argv) {
 }
 
 int main(int argc, char *argv[]) {
-  configuration_t config = parameter_parser(argc, argv);
+#ifdef DEBUG
+  printf("====== DEBUG MODE ======\n");
+#endif
 
-  printf("Parsing finished\n");
+  configuration_t config = parameter_parser(argc, argv);
 
   if (config.mode == GENERATION_MODE) {
     printf("Generation mode is not avaible for now.\n");
@@ -137,25 +139,12 @@ int main(int argc, char *argv[]) {
 
     grid_t grid;
     file_parser(&grid, f);
-    fclose(f);
-
     grid_print(&grid, stdout);
+    // Put code here
 
-    if (is_consistent(&grid)) {
-      printf("Input grid is consistent: 1/1\n");
-    }
-    else {
-      printf("Input grid is consistent: 0/1\n");
-    }
-
-    if (is_valid(&grid)) {
-      printf("Input grid is valid:      1/1\n");
-    }
-    else {
-      printf("Input grid is valid:      0/1\n");
-    }
-
+    fclose(f);
     grid_free(&grid);
     return 0;
   }
 }
+#endif

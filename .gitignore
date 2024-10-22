@@ -6,6 +6,8 @@
 
 # Ignore executable
 hitori
+hitori_tests
 
 #Ignore the assets
 assets/
+

@@ -71,7 +71,7 @@ void file_parser(grid_t *grid, FILE *grid_file) {
     }
     else if (check_char(c)) {
       grid->grid[i][j] = 0x00;
-      set_value(i, j, grid, line[i]);
+      set_value(i, j, grid, c);
       set_color(i, j, grid, GREY_COLOR);
       j++;
     }

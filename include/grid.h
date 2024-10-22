@@ -33,7 +33,7 @@ typedef struct {
 #define CHARACTER_MASK 0x0F
 
 void grid_allocate(grid_t *grid, int size);
-void grid_free(const grid_t *grid);
+void grid_free(grid_t *grid);
 void grid_print(grid_t *grid, FILE *fd);
 void file_parser(grid_t *grid, FILE *grid_file);
 void set_color(int i, int j, grid_t *g, __uint8_t c);

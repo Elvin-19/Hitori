@@ -1,57 +1,59 @@
-# Compiler
-CC = gcc
-
-# Compiler flags
-CFLAGS = -Wall -Wextra
-CPPFLAGS = -Iinclude
-
 # Directories
 SRC_DIR = src
+TEST_DIR = tests
 
-# Source and Object files
-SRC = $(wildcard $(SRC_DIR)/*.c)
-OBJ = $(wildcard $(SRC_DIR)/*.o)
+# Compiler flags
+CFLAGS = -std=c11 -Wall -Wextra -g
+CPPFLAGS = -Iinclude
+
+LDFLAGS = -L/usr/lib
+LDLIBS = -lcunit
 
 # Executable name
 TARGET = hitori
+TEST_TARGET = hitori_tests
 
-# Phony targets
-.PHONY: all run clean
+# Source and Object files
+SRC_OBJ = src/*.o 
+TESTS_OBJ = tests/*.o
 
-full: clean all
+####### TARGETS COMPILATION #######
+all: clean
+	@echo "=> Compiling the final target ..."
+	@make -C $(SRC_DIR) all
+	@$(CC) $(CFLAGS) $(CPPFLAGS) -o ${TARGET} $(SRC_OBJ)
+	@echo "=> Compliation is complete"
 
-# Default target
-all: $(TARGET)
+test: clean
+	@echo "=> Compiling the final test target ..."
+	@make -C $(TEST_DIR)
+	@make -C $(SRC_DIR) test
+	@$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -o ${TEST_TARGET} $(TESTS_OBJ) $(SRC_OBJ) $(LDLIBS)
+	@echo "=> Compliation is complete"
 
-# Build target
-$(TARGET): 
-# Creating the binary files 
-	@make -C $(SRC_DIR)
-	@echo "Compiling the final target ..."
-	@$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $(SRC_DIR)/*.o
-	@echo "Compliation is complete"
+debug: clean
+	@echo "=> Compiling the final target in debug mode ..."
+	@make -C $(SRC_DIR) debug
+	@$(CC) $(CFLAGS) $(CPPFLAGS) -o ${TARGET} $(SRC_OBJ)
+	@echo "=> Compliation is complete"
 
-# Compile source files into object files
-$(OBJ): $(SRC)
-
-# Run the executable
-run: $(TARGET)
-	@echo "Running the project ...\n \n"
-	@./$(TARGET)
-
-
-# Clean up build files
 clean:
-	@echo "Cleaning ..."
+	@echo "=> Start of the cleaning ..."
 	@make -C ${SRC_DIR} clean
+	@make -C ${TEST_DIR} clean
 	@rm -f ${TARGET}
-	@echo "Cleaning is complete"
+	@rm -f ${TEST_TARGET}
+	@echo "=> Cleaning is complete"
 
 help:
 	@echo "Usage : make [COMMAND]"
 	@echo "By default the make command will do clean, all and run"
 	@echo "Command list :"
-	@echo "    all : Compile every targets"
+	@echo "    all : Compile the executable"
+	@echo "    test : Compile the test executable"
+	@echo "    debug : Compile the executable in debug mode"
 	@echo "    clean : Cleaning the folder of the binary files"
-	@echo "    run : run the project"
 	@echo "    help : Display the help"
+
+
+.PHONY: all test debug clean help

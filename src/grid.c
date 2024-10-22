@@ -63,7 +63,7 @@ static __uint8_t grid_char_encode(char c) {
  */
 void set_value(int i, int j, grid_t *grid, char c) {
   if (is_index_oob(i, j, grid)) {
-    fprintf(stderr, "Invalid index in the grid\n");
+    fprintf(stderr, "set_value : Invalid index in the grid i:%d j:%d\n", i, j);
     exit(EXIT_FAILURE);
   }
   grid->grid[i][j] = grid->grid[i][j] | grid_char_encode(c);
@@ -79,7 +79,7 @@ void set_value(int i, int j, grid_t *grid, char c) {
  */
 char get_value(int i, int j, grid_t *grid) {
   if (is_index_oob(i, j, grid)) {
-    fprintf(stderr, "Invalid index in the grid\n");
+    fprintf(stderr, "get_value : Invalid index in the grid i:%d j:%d\n", i, j);
     exit(EXIT_FAILURE);
   }
   return grid_char_decode(grid->grid[i][j]);
@@ -132,7 +132,7 @@ __uint8_t get_color(int i, int j, grid_t *g) {
  */
 void grid_allocate(grid_t *grid, int size) {
   grid->size = size;
-  grid->grid = (__uint8_t **) malloc(size * sizeof(__uint8_t *));
+  grid->grid = malloc(size * sizeof(__uint8_t *));
   for (int i = 0; i < size; i++) {
     if ((grid->grid[i] = (__uint8_t *) calloc(size, sizeof(__uint8_t))) == NULL) {
       fprintf(stderr, "Memory allocation failed\n");
@@ -146,7 +146,7 @@ void grid_allocate(grid_t *grid, int size) {
  * @param grid The grid to free
  * @return void
  */
-void grid_free(const grid_t *grid) {
+void grid_free(grid_t *grid) {
   for (int i = 0; i < grid->size; i++) {
     free(grid->grid[i]);
   }
@@ -193,7 +193,7 @@ void grid_print(grid_t *grid, FILE *fd) {
  */
 static bool is_column_line_consistent(int i, int j, grid_t *grid) {
   char original_value = grid_char_decode(grid->grid[i][j]);
-  for (int k = 0; i < grid->size; k++) {
+  for (int k = 0; k < grid->size; k++) {
     // Check the line
     if ((j != k) && (grid_char_decode(grid->grid[i][k]) == original_value) &&
         (get_color(i, k, grid) & WHITE_COLOR)) {
