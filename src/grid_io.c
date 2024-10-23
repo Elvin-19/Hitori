@@ -44,6 +44,10 @@ void file_parser(grid_t *grid, FILE *grid_file) {
   do {
     c = (char) fgetc(grid_file);
     if (i == size) {
+      // Autorizing the last line of the file to be empty
+      if ((c = (char) fgetc(grid_file)) == EOF) {
+        break;
+      }
       fprintf(stderr, "Invalid format in the file, to "
                       "many lines\n");
       grid_free(grid);
@@ -53,14 +57,9 @@ void file_parser(grid_t *grid, FILE *grid_file) {
       while ((c = (char) fgetc(grid_file)) != '\n')
         ;
     }
-    else if (c == '\n') {
-      if (j == 0) {
+    else if ((c == '\n')) {
+      if (j != size) {
         fprintf(stderr, "Invalid format in the line %d\n", i);
-        grid_free(grid);
-        exit(EXIT_FAILURE);
-      }
-      if ((j > 0) && (j != (size))) {
-        fprintf(stderr, "Invalid size in the line %d\n", i);
         grid_free(grid);
         exit(EXIT_FAILURE);
       }
@@ -79,6 +78,11 @@ void file_parser(grid_t *grid, FILE *grid_file) {
       continue;
     }
     else if (c == EOF) {
+      if (j != size) {
+        fprintf(stderr, "Invalid format in the line %d\n", i);
+        grid_free(grid);
+        exit(EXIT_FAILURE);
+      }
       break;
     }
     else {
