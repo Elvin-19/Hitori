@@ -1,4 +1,4 @@
 # Hitori's Test
 
 Les tests unitaires sont fait à l'aide de la librairie CUnit.
-Au cas ou la compilation ne marcherait pas sur votre machine, l'executable des test en fournis sous le nom de tests/hitori_tests. 
+La libraire doit pour l'instant être installée sur la machine pour lancer les tests (Cela sera corrigé pour la prochaine fois.)
