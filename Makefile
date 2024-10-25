@@ -11,7 +11,7 @@ LDLIBS = -lcunit
 
 # Executable name
 TARGET = hitori
-TEST_TARGET = hitori_tests
+TEST_TARGET = tests/hitori_tests
 
 # Source and Object files
 SRC_OBJ = src/*.o 
@@ -29,13 +29,15 @@ test: clean
 	@make -C $(TEST_DIR)
 	@make -C $(SRC_DIR) test
 	@$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -o ${TEST_TARGET} $(TESTS_OBJ) $(SRC_OBJ) $(LDLIBS)
-	@echo "=> Compliation is complete"
+	@echo "=> Compliation is complete, launching the tests ..."
+	@./${TEST_TARGET}
 
 debug: clean
 	@echo "=> Compiling the final target in debug mode ..."
 	@make -C $(SRC_DIR) debug
 	@$(CC) $(CFLAGS) $(CPPFLAGS) -o ${TARGET} $(SRC_OBJ)
 	@echo "=> Compliation is complete"
+	
 
 clean:
 	@echo "=> Start of the cleaning ..."
@@ -50,7 +52,7 @@ help:
 	@echo "By default the make command will do clean, all and run"
 	@echo "Command list :"
 	@echo "    all : Compile the executable"
-	@echo "    test : Compile the test executable"
+	@echo "    test : Compile and execute the tests"
 	@echo "    debug : Compile the executable in debug mode"
 	@echo "    clean : Cleaning the folder of the binary files"
 	@echo "    help : Display the help"
