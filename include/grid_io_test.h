@@ -4,6 +4,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include "grid_io.h"
+
 #define NB_TEST_FILE 10
 
 typedef struct {

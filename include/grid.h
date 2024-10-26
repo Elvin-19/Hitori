@@ -32,16 +32,93 @@ typedef struct {
 
 #define CHARACTER_MASK 0x0F
 
-void grid_allocate(grid_t *grid, int size);
-void grid_free(grid_t *grid);
-void grid_print(grid_t *grid, FILE *fd);
-void file_parser(grid_t *grid, FILE *grid_file);
-void set_color(int i, int j, grid_t *g, __uint8_t c);
-__uint8_t get_color(int i, int j, grid_t *g);
+/**
+ * @brief Check if a pair of index in a given grid is out of bounds
+ * @param i The row index
+ * @param j The column index
+ * @param grid The grid
+ * @return true if the index is out of bounds, false otherwise
+ */
+bool is_index_oob(int i, int j, grid_t *grid);
+
+/**
+ * @brief Set the value of a cell in the grid. This function will only set the character's value
+ * without the color.
+ * @param i The row index
+ * @param j The column index
+ * @param grid The grid
+ * @param c The character to set
+ * @return void
+ */
 void set_value(int i, int j, grid_t *g, char c);
+
+/**
+ * @brief Get the value of a cell in the grid. This function will only return the character's value
+ * without the color
+ * @param i The row index
+ * @param j The column index
+ * @param grid The grid
+ * @return The character in the cell
+ */
+void set_color(int i, int j, grid_t *g, __uint8_t c);
+
+/**
+ * @brief Set the color of a cell in the grid. The color of a cell is the byte with only the
+ * corresponding bit set to 1.
+ * @param i The row index
+ * @param j The column index
+ * @param g The grid
+ * @param c The color to set
+ * @return void or EXIT_FAILURE if i or j or c is incorrect.
+ */
+__uint8_t get_color(int i, int j, grid_t *g);
+
+/**
+ * @brief Get the color of a cell in the grid. The color of a cell is the byte with only the
+ * corresponding bit set to 1.
+ * @param i The row index
+ * @param j The column index
+ * @param g The grid
+ * @return The color of the cell, or EXIT_FAILURE if i or j is incorrect.
+ */
 char get_value(int i, int j, grid_t *g);
 
+/**
+ * @brief Allocate memory for a grid
+ * @param grid The grid to allocate
+ * @param size The size of the grid
+ * @return void
+ */
+void grid_allocate(grid_t *grid, int size);
+
+/**
+ * @brief Free the memory allocated for a grid
+ * @param grid The grid to free
+ * @return void
+ */
+void grid_free(grid_t *grid);
+
+/**
+ * @brief Print a grid to a file descriptor
+ * @param grid The grid to print
+ * @param fd The file descriptor of the output stream
+ * @return void
+ */
+void grid_print(grid_t *grid, FILE *fd);
+
+/**
+ * @brief Check if a grid is consistent (all the rules are respected)
+ * @param grid The grid to check
+ * @return true if the grid is consistent, false otherwise
+ */
 bool is_consistent(grid_t *grid);
+
+/**
+ * @brief Function that check if a grid is valid. A valid grid is consistent grid whithout any grey
+ * cell
+ * @param grid The grid to check
+ * @return true is the grid is valid, false otherwise
+ */
 bool is_valid(grid_t *grid);
 
 #endif

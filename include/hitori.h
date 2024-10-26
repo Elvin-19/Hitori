@@ -14,6 +14,8 @@
 #define HITORIH
 
 #include "grid.h"
+#include "grid_io.h"
+#include "heuristics.h"
 
 typedef struct configuration {
   int mode;

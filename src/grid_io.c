@@ -1,5 +1,5 @@
 
-#include "grid.h"
+#include "grid_io.h"
 
 /**
  * @brief Check if a given character is a valid character for the grid
@@ -10,13 +10,6 @@ static bool check_char(const char c) {
   return (((c >= '0') && (c <= '9')) || ((c >= 'a') && (c <= 'f')));
 }
 
-/**
- * @brief Parse a file to fill a grid. This function will allocate the grid and check that the file
- * respect a given format
- * @param grid The grid to fill
- * @param grid_file The file to parse
- * @return void
- */
 void file_parser(grid_t *grid, FILE *grid_file) {
   char line[MAX_GRID_SIZE];
   char c;

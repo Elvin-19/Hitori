@@ -5,3 +5,4 @@
 
 #include "grid_io_test.h"
 #include "grid_test.h"
+#include "heuristics_tests.h"

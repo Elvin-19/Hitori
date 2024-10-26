@@ -7,16 +7,16 @@ static void test_file_parser() {
   FILE *file;
   char *error_message = malloc(100 * sizeof(char));
 
-  file_parser_test_t test[NB_TEST_FILE] = {{EXIT_SUCCESS, "assets/solving_1_solution.txt"},
-                                           {EXIT_SUCCESS, "assets/solving_easy.txt"},
-                                           {EXIT_SUCCESS, "assets/solving_nosolution.txt"},
-                                           {EXIT_SUCCESS, "assets/solving_x_solutions.txt"},
-                                           {EXIT_SUCCESS, "assets/syntax_correct.txt"},
-                                           {EXIT_FAILURE, "assets/syntax_incorrect1.txt"},
-                                           {EXIT_FAILURE, "assets/syntax_incorrect2.txt"},
-                                           {EXIT_FAILURE, "assets/syntax_incorrect3.txt"},
-                                           {EXIT_SUCCESS, "assets/syntax_incorrect4.txt"},
-                                           {EXIT_SUCCESS, "assets/test.txt"}};
+  file_parser_test_t test[NB_TEST_FILE] = {{EXIT_SUCCESS, "tests/assets/solving_1_solution.txt"},
+                                           {EXIT_SUCCESS, "tests/assets/solving_easy.txt"},
+                                           {EXIT_SUCCESS, "tests/assets/solving_nosolution.txt"},
+                                           {EXIT_SUCCESS, "tests/assets/solving_x_solutions.txt"},
+                                           {EXIT_SUCCESS, "tests/assets/syntax_correct.txt"},
+                                           {EXIT_FAILURE, "tests/assets/syntax_incorrect1.txt"},
+                                           {EXIT_FAILURE, "tests/assets/syntax_incorrect2.txt"},
+                                           {EXIT_FAILURE, "tests/assets/syntax_incorrect3.txt"},
+                                           {EXIT_SUCCESS, "tests/assets/syntax_incorrect4.txt"},
+                                           {EXIT_SUCCESS, "tests/assets/test.txt"}};
 
   for (int i = 0; i < 7; i++) {
     file = fopen(test[i].file_name, "r");
