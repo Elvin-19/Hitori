@@ -13,10 +13,21 @@
 #ifndef HITORIH
 #define HITORIH
 
+#include "generate.h"
 #include "grid.h"
 #include "grid_io.h"
 #include "heuristics.h"
 
+/**
+ * @file hitori.h
+ * @brief The main file of the program.
+ * Do the argument parsing.
+ */
+
+/**
+ * @struct configuration_t
+ * @brief The structure that contains the configuration of the program.
+ */
 typedef struct configuration {
   int mode;
   int generation_grid_size;
@@ -27,7 +38,18 @@ typedef struct configuration {
 
 } configuration_t;
 
+extern configuration_t config;
+
+/**
+ * @def GENERATION_MODE
+ * @brief Define an arbitrary value for generation mode
+ */
 #define GENERATION_MODE 20
-#define SOLVER_MODE     30
+
+/**
+ * @def SOLVER_MODE
+ * @brief Define an arbitrary value for solver mode
+ */
+#define SOLVER_MODE 30
 
 #endif

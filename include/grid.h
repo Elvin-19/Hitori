@@ -6,33 +6,82 @@
 #include <stdlib.h>
 
 /**
- * The grid structure
- * Each cell is a byte, the first 2 bits are for now not used, the next two are used for the color,
- * the last 4 bits are for the character
- *
- * Example :
- *  7654 3210 -> "7" = Used for research operations (1 if the cell has been visited during the
- * research)
- *            -> "654" = Color ( each bit represent a color 6=GREY, 5=BLACK, 4=WHITE)
- *            -> "3210" = Character
+ * @file grid.h
+ * @brief This file contains the definition of the grid type and the functions to manipulate it.
+ */
+
+/**
+ * @typedef cell_t
+ * @brief The type of a cell in the grid
+ * A cell is a byte, and each bit is used for a specific purpose. From left to right :
+ * - 1 bit : Used for research operations (1 if the cell has been visited during the research)
+ * - 3 bits : Color ( each bit represent a color )
+ * - 4 bits : Character value
+ */
+typedef __uint8_t cell_t;
+
+/**
+ * @typedef color_t
+ * @brief The type of a color in the grid
+ */
+typedef __uint8_t color_t;
+/**
+ * @struct grid_t
+ * @brief The grid type.
+ * A grid is a 2-dimensional array of cells.
+ * A grid know its size.
  */
 typedef struct {
-  int size;           // Number of elements in a row
-  __uint8_t **grid;   // Pointer to the grid
+  int size;        // Number of elements in a row
+  cell_t **grid;   // Pointer to the grid
 } grid_t;
 
+/**
+ * @def MAX_GRID_SIZE
+ * @brief The maximum size of a grid
+ * This value is set to 15 because we can only store 15 differents characters in 4 bits.
+ */
 #define MAX_GRID_SIZE 15
 
-#define COLOR_MASK  0x70
-#define GREY_COLOR  0x40
+/**
+ * @def COLOR_MASK
+ * @brief The mask to get the color of a cell
+ * This mask cover the 3 bits used to stocks the three colors
+ */
+#define COLOR_MASK 0x70
+
+/**
+ * @def GREY_COLOR
+ * @brief The grey color's value
+ */
+#define GREY_COLOR 0x40
+
+/**
+ * @def BLACK_COLOR
+ * @brief The black color's value
+ */
 #define BLACK_COLOR 0x20
+
+/**
+ * @def WHITE_COLOR
+ * @brief The white color's value
+ */
 #define WHITE_COLOR 0x10
 
+/**
+ * @def RESEARCH_MASK
+ * @brief The mask to get the research bit of a cell
+ */
 #define RESEARCH_MASK 0x80
 
+/**
+ * @def CHARACTER_MASK
+ * @brief The mask to get the character of a cell
+ */
 #define CHARACTER_MASK 0x0F
 
 /**
+ * @fn bool is_index_oob(int i, int j, grid_t *grid)
  * @brief Check if a pair of index in a given grid is out of bounds
  * @param i The row index
  * @param j The column index
@@ -42,6 +91,7 @@ typedef struct {
 bool is_index_oob(int i, int j, grid_t *grid);
 
 /**
+ * @fn void set_value(int i, int j, grid_t *grid, char c)
  * @brief Set the value of a cell in the grid. This function will only set the character's value
  * without the color.
  * @param i The row index
@@ -53,37 +103,42 @@ bool is_index_oob(int i, int j, grid_t *grid);
 void set_value(int i, int j, grid_t *g, char c);
 
 /**
- * @brief Get the value of a cell in the grid. This function will only return the character's value
- * without the color
- * @param i The row index
- * @param j The column index
- * @param grid The grid
- * @return The character in the cell
- */
-void set_color(int i, int j, grid_t *g, __uint8_t c);
-
-/**
- * @brief Set the color of a cell in the grid. The color of a cell is the byte with only the
- * corresponding bit set to 1.
+ * @fn char get_value(int i, int j, grid_t *grid)
+ * @brief Get the value of a cell in the grid. This function will only get the character's value
+ * without the color.
  * @param i The row index
  * @param j The column index
  * @param g The grid
- * @param c The color to set
- * @return void or EXIT_FAILURE if i or j or c is incorrect.
+ * @return A char containing the value of the cell, or EXIT_FAILURE if i or j is incorrect.
  */
-__uint8_t get_color(int i, int j, grid_t *g);
+char get_value(int i, int j, grid_t *g);
 
 /**
+ * @fn void set_color(int i, int j, grid_t *grid, color_t c)
+ * @brief Set the color of a cell in the grid.
+ * @param i The row index
+ * @param j The column index
+ * @param grid The grid
+ * @return void
+ */
+void set_color(int i, int j, grid_t *g, color_t c);
+
+/**
+ * @fn color_t get_color(int i, int j, grid_t *grid)
  * @brief Get the color of a cell in the grid. The color of a cell is the byte with only the
  * corresponding bit set to 1.
  * @param i The row index
  * @param j The column index
  * @param g The grid
- * @return The color of the cell, or EXIT_FAILURE if i or j is incorrect.
+ * @param c The color to set
+ * @return A color_t containing the value of the color.
  */
-char get_value(int i, int j, grid_t *g);
+color_t get_color(int i, int j, grid_t *g);
+
+cell_t int_to_encoded_char(int i);
 
 /**
+ * @fn void grid_allocate(grid_t *grid, int size)
  * @brief Allocate memory for a grid
  * @param grid The grid to allocate
  * @param size The size of the grid
@@ -92,6 +147,7 @@ char get_value(int i, int j, grid_t *g);
 void grid_allocate(grid_t *grid, int size);
 
 /**
+ * @fn void grid_free(grid_t *grid)
  * @brief Free the memory allocated for a grid
  * @param grid The grid to free
  * @return void
@@ -99,6 +155,7 @@ void grid_allocate(grid_t *grid, int size);
 void grid_free(grid_t *grid);
 
 /**
+ * @fn void grid_print(grid_t *grid, FILE *fd)
  * @brief Print a grid to a file descriptor
  * @param grid The grid to print
  * @param fd The file descriptor of the output stream
@@ -107,6 +164,7 @@ void grid_free(grid_t *grid);
 void grid_print(grid_t *grid, FILE *fd);
 
 /**
+ * @fn bool is_index_oob(int i, int j,
  * @brief Check if a grid is consistent (all the rules are respected)
  * @param grid The grid to check
  * @return true if the grid is consistent, false otherwise
@@ -114,6 +172,7 @@ void grid_print(grid_t *grid, FILE *fd);
 bool is_consistent(grid_t *grid);
 
 /**
+ * @fn bool is_valid(grid_t *grid)
  * @brief Function that check if a grid is valid. A valid grid is consistent grid whithout any grey
  * cell
  * @param grid The grid to check

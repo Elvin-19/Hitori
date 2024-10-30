@@ -2,6 +2,11 @@
 #include "grid_io.h"
 
 /**
+ * @file
+ * @brief Implementation of functions to read a grid from a file.
+ */
+
+/**
  * @brief Check if a given character is a valid character for the grid
  * @param c The character to check
  * @return true if the character is valid, false otherwise

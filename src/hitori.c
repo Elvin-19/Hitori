@@ -1,5 +1,8 @@
-#ifndef TESTING
 #include "hitori.h"
+
+configuration_t config;
+
+#ifndef TESTING
 
 static configuration_t parameter_parser(int argc, char **argv) {
   // Option parser structure
@@ -62,11 +65,7 @@ static configuration_t parameter_parser(int argc, char **argv) {
         break;
       }
       configuration.generation_grid_size = atoi(optarg);
-      if ((configuration.generation_grid_size >= 3) && (configuration.generation_grid_size <= 15)) {
-        configuration.mode = GENERATION_MODE;
-        configuration.generation_grid_size = 5;
-      }
-      else {
+      if ((configuration.generation_grid_size < 3) || (configuration.generation_grid_size > 15)) {
         perror("The size of the grid is not "
                "comprised between 3 and 15");
         exit(EXIT_FAILURE);
@@ -122,10 +121,13 @@ int main(int argc, char *argv[]) {
   printf("====== DEBUG MODE ======\n");
 #endif
 
-  configuration_t config = parameter_parser(argc, argv);
+  config = parameter_parser(argc, argv);
+  grid_t grid;
 
   if (config.mode == GENERATION_MODE) {
-    printf("Generation mode is not avaible for now.\n");
+    grid_generate(&grid);
+    apply_heuristics(&grid);
+    grid_print(&grid, stdout);
     return 0;
   }
   else {
@@ -137,10 +139,13 @@ int main(int argc, char *argv[]) {
       exit(EXIT_FAILURE);
     }
 
-    grid_t grid;
     file_parser(&grid, f);
     grid_print(&grid, stdout);
+    printf("\n");
+
     // Put code here
+    apply_heuristics(&grid);
+    grid_print(&grid, stdout);
 
     fclose(f);
     grid_free(&grid);

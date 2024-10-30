@@ -7,11 +7,16 @@
 #define ANSI_RESET    "\x1b[0m"
 
 /**
+ * @file grid.c
+ * @brief Implementation of functions to manipulate a grid
+ */
+
+/**
  * @brief This function is decoding a byte from the grid into a character
  * @param c The byte to decode
  * @return The decoded character
  */
-static char grid_char_decode(__uint8_t c) {
+static char grid_char_decode(cell_t c) {
   char r;
   c = c & CHARACTER_MASK;   // Only keep the caracter's part of the byte.
   if ((c >= 1) && (c <= 9)) {
@@ -29,13 +34,13 @@ static char grid_char_decode(__uint8_t c) {
  * @param c The character to encode
  * @return The encoded byte
  */
-static __uint8_t grid_char_encode(char c) {
-  __uint8_t r = 0x00;
+static cell_t grid_char_encode(char c) {
+  cell_t r = 0x00;
   if ((c >= '1') && (c <= '9')) {
-    r = (__uint8_t) (c - '1' + 1);
+    r = (cell_t) (c - '1' + 1);
   }
   if ((c >= 'a') && (c <= 'f')) {
-    r = (__uint8_t) (c - 'a' + 10);
+    r = (cell_t) (c - 'a' + 10);
   }
 
   return r;
@@ -61,7 +66,7 @@ char get_value(int i, int j, grid_t *grid) {
   return grid_char_decode(grid->grid[i][j]);
 }
 
-void set_color(int i, int j, grid_t *g, __uint8_t c) {
+void set_color(int i, int j, grid_t *g, color_t c) {
   if (is_index_oob(i, j, g)) {
     fprintf(stderr, "Invalid index in the grid during set_color (i=%d, j=%d)\n", i, j);
     exit(EXIT_FAILURE);
@@ -75,7 +80,7 @@ void set_color(int i, int j, grid_t *g, __uint8_t c) {
   }
 }
 
-__uint8_t get_color(int i, int j, grid_t *g) {
+color_t get_color(int i, int j, grid_t *g) {
   if (is_index_oob(i, j, g)) {
     fprintf(stderr, "Invalid index in the grid during get_color (i=%d, j=%d)\n", i, j);
     exit(EXIT_FAILURE);
@@ -83,11 +88,21 @@ __uint8_t get_color(int i, int j, grid_t *g) {
   return (g->grid[i][j] & COLOR_MASK);
 }
 
+cell_t int_to_encoded_char(int i) {
+  if ((i > 0) && (i <= 9)) {
+    return grid_char_encode('0' + i);
+  }
+  if ((i >= 10) && (i <= 15)) {
+    return grid_char_encode('a' + i - 10);
+  }
+  return 0;
+}
+
 void grid_allocate(grid_t *grid, int size) {
   grid->size = size;
-  grid->grid = malloc(size * sizeof(__uint8_t *));
+  grid->grid = malloc(size * sizeof(cell_t *));
   for (int i = 0; i < size; i++) {
-    if ((grid->grid[i] = (__uint8_t *) calloc(size, sizeof(__uint8_t))) == NULL) {
+    if ((grid->grid[i] = (cell_t *) calloc(size, sizeof(cell_t))) == NULL) {
       fprintf(stderr, "Memory allocation failed\n");
       exit(EXIT_FAILURE);
     }
@@ -143,7 +158,7 @@ static bool is_column_line_consistent(int i, int j, grid_t *grid) {
     }
     // Check the column
     if ((i != k) && (grid_char_decode(grid->grid[k][j]) == original_value) &&
-        (get_color(i, k, grid) & WHITE_COLOR)) {
+        (get_color(k, j, grid) & WHITE_COLOR)) {
       return false;
     }
   }
@@ -157,11 +172,11 @@ static bool is_column_line_consistent(int i, int j, grid_t *grid) {
  * @param j The column index
  * @param grid The grid
  * @return true if the rule is respected, false otherwise
+ * @note This function is made to be use in loop, so we will check only at i+1 and j+1 because i-1
+ * and j-1 has already been tested (if not, they are not black)
  */
 static bool is_consecutive_black(int i, int j, grid_t *grid) {
-  return !((i > 0) && (get_color(i - 1, j, grid) & BLACK_COLOR)) &&
-         !(((i + 1) < grid->size) && (get_color(i + 1, j, grid) & BLACK_COLOR)) &&
-         !((j > 0) && (get_color(i, j - 1, grid) & BLACK_COLOR)) &&
+  return !(((i + 1) < grid->size) && (get_color(i + 1, j, grid) & BLACK_COLOR)) &&
          !(((j + 1) < grid->size) && (get_color(i, j + 1, grid) & BLACK_COLOR));
 }
 
