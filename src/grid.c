@@ -68,7 +68,8 @@ char get_value(int i, int j, grid_t *grid) {
 
 void set_color(int i, int j, grid_t *g, color_t c) {
   if (is_index_oob(i, j, g)) {
-    fprintf(stderr, "Invalid index in the grid during set_color (i=%d, j=%d)\n", i, j);
+    fprintf(stderr, "Invalid index in the grid during set_color (i=%d, j=%d)\n",
+            i, j);
     exit(EXIT_FAILURE);
   }
   if ((c & GREY_COLOR) || (c & BLACK_COLOR) || (c & WHITE_COLOR)) {
@@ -82,7 +83,8 @@ void set_color(int i, int j, grid_t *g, color_t c) {
 
 color_t get_color(int i, int j, grid_t *g) {
   if (is_index_oob(i, j, g)) {
-    fprintf(stderr, "Invalid index in the grid during get_color (i=%d, j=%d)\n", i, j);
+    fprintf(stderr, "Invalid index in the grid during get_color (i=%d, j=%d)\n",
+            i, j);
     exit(EXIT_FAILURE);
   }
   return (g->grid[i][j] & COLOR_MASK);
@@ -134,7 +136,8 @@ void grid_print(grid_t *grid, FILE *fd) {
         ansi_code = ANSI_RESET;
         break;
       }
-      fprintf(fd, "%s %c %s", ansi_code, grid_char_decode(grid->grid[i][j]), ANSI_RESET);
+      fprintf(fd, "%s %c %s", ansi_code, grid_char_decode(grid->grid[i][j]),
+              ANSI_RESET);
     }
     printf("\n");
   }
@@ -142,7 +145,8 @@ void grid_print(grid_t *grid, FILE *fd) {
 
 /**
  * @brief Check if for a cell, the first rule of consistency is respected :
- *    - At most one occurrence of a number colored in white in any line or column
+ *    - At most one occurrence of a number colored in white in any line or
+ *      column
  * @param i The row index
  * @param j The column index
  * @param grid The grid
@@ -172,16 +176,19 @@ static bool is_column_line_consistent(int i, int j, grid_t *grid) {
  * @param j The column index
  * @param grid The grid
  * @return true if the rule is respected, false otherwise
- * @note This function is made to be use in loop, so we will check only at i+1 and j+1 because i-1
- * and j-1 has already been tested (if not, they are not black)
+ * @note This function is made to be use in loop, so we will check only at i+1
+ * and j+1 because i-1 and j-1 has already been tested (if not, they are not
+ * black)
  */
 static bool is_consecutive_black(int i, int j, grid_t *grid) {
-  return !(((i + 1) < grid->size) && (get_color(i + 1, j, grid) & BLACK_COLOR)) &&
+  return !(((i + 1) < grid->size) &&
+           (get_color(i + 1, j, grid) & BLACK_COLOR)) &&
          !(((j + 1) < grid->size) && (get_color(i, j + 1, grid) & BLACK_COLOR));
 }
 
 /**
- * @brief Recursive function to search for all the white cells reachable from a cell
+ * @brief Recursive function to search for all the white cells reachable from a
+ * cell
  * @param i The row index
  * @param j The column index
  * @param grid The grid
@@ -202,8 +209,8 @@ static void path_search(int i, int j, grid_t *grid) {
 }
 
 /**
- * @brief Search for the first non black cell in the grid. This sub-function is used to start the
- * path search on a white cell
+ * @brief Search for the first non black cell in the grid. This sub-function is
+ * used to start the path search on a white cell
  * @param i The row index
  * @param j The column index
  * @param grid The grid
@@ -279,4 +286,57 @@ bool is_valid(grid_t *grid) {
     }
   }
   return is_consistent(grid);
+}
+
+/**
+ * @fn static int count_value_in_row_column(grid_t *g, int i, int j)
+ * @brief This function is counting the number of cells with the same value than
+ * a given cell in its row/column
+ * @param g The grid
+ * @param i The row index
+ * @param j The column index
+ * @return the total count
+ */
+static int count_value_in_row_column(grid_t *g, int i, int j) {
+  int counter = 0;
+  char target_value = get_value(i, j, g);
+  for (int k = 0; k < g->size; k++) {
+    if ((k != i) && (get_value(k, j, g) == target_value)) {
+      counter++;
+    }
+    if ((k != j) && (get_value(i, k, g) == target_value)) {
+      counter++;
+    }
+  }
+  return counter;
+}
+
+void grid_select_best_choice(grid_t *g, int *i, int *j) {
+  int max_count = 0;
+  int current_count;
+  for (int k = 0; k < g->size; k++) {
+    for (int l = 0; l < g->size; l++) {
+      if (get_color(k, l, g) & GREY_COLOR) {
+        current_count = count_value_in_row_column(g, k, l);
+        if (current_count > max_count) {
+          *i = k;
+          *j = l;
+          max_count = current_count;
+        }
+      }
+    }
+  }
+}
+
+void grid_copy(grid_t *gs, grid_t *gd) {
+
+  if (gs->size != gd->size) {
+    fprintf(stderr, "grid_copy : The two grids must have the same size\n");
+    exit(EXIT_FAILURE);
+  }
+  for (int i = 0; i < gs->size; i++) {
+    for (int j = 0; j < gs->size; j++) {
+      gd->grid[i][j] = gs->grid[i][j];
+    }
+  }
 }

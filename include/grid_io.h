@@ -9,8 +9,8 @@
  */
 
 /**
- * @brief Parse a file to fill a grid. This function will allocate the grid and check that the file
- * respect a given format
+ * @brief Parse a file to fill a grid. This function will allocate the grid and
+ * check that the file respect a given format
  * @param grid The grid to fill
  * @param grid_file The file to parse
  * @return void

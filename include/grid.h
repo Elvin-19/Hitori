@@ -7,14 +7,17 @@
 
 /**
  * @file grid.h
- * @brief This file contains the definition of the grid type and the functions to manipulate it.
+ * @brief This file contains the definition of the grid type and the functions
+ * to manipulate it.
  */
 
 /**
  * @typedef cell_t
  * @brief The type of a cell in the grid
- * A cell is a byte, and each bit is used for a specific purpose. From left to right :
- * - 1 bit : Used for research operations (1 if the cell has been visited during the research)
+ * A cell is a byte, and each bit is used for a specific purpose. From left to
+ * right :
+ * - 1 bit : Used for research operations (1 if the cell has been visited during
+ * the research)
  * - 3 bits : Color ( each bit represent a color )
  * - 4 bits : Character value
  */
@@ -39,7 +42,8 @@ typedef struct {
 /**
  * @def MAX_GRID_SIZE
  * @brief The maximum size of a grid
- * This value is set to 15 because we can only store 15 differents characters in 4 bits.
+ * This value is set to 15 because we can only store 15 differents characters in
+ * 4 bits.
  */
 #define MAX_GRID_SIZE 15
 
@@ -92,8 +96,8 @@ bool is_index_oob(int i, int j, grid_t *grid);
 
 /**
  * @fn void set_value(int i, int j, grid_t *grid, char c)
- * @brief Set the value of a cell in the grid. This function will only set the character's value
- * without the color.
+ * @brief Set the value of a cell in the grid. This function will only set the
+ * character's value without the color.
  * @param i The row index
  * @param j The column index
  * @param grid The grid
@@ -104,12 +108,13 @@ void set_value(int i, int j, grid_t *g, char c);
 
 /**
  * @fn char get_value(int i, int j, grid_t *grid)
- * @brief Get the value of a cell in the grid. This function will only get the character's value
- * without the color.
+ * @brief Get the value of a cell in the grid. This function will only get the
+ * character's value without the color.
  * @param i The row index
  * @param j The column index
  * @param g The grid
- * @return A char containing the value of the cell, or EXIT_FAILURE if i or j is incorrect.
+ * @return A char containing the value of the cell, or EXIT_FAILURE if i or j is
+ * incorrect.
  */
 char get_value(int i, int j, grid_t *g);
 
@@ -125,8 +130,8 @@ void set_color(int i, int j, grid_t *g, color_t c);
 
 /**
  * @fn color_t get_color(int i, int j, grid_t *grid)
- * @brief Get the color of a cell in the grid. The color of a cell is the byte with only the
- * corresponding bit set to 1.
+ * @brief Get the color of a cell in the grid. The color of a cell is the byte
+ * with only the corresponding bit set to 1.
  * @param i The row index
  * @param j The column index
  * @param g The grid
@@ -173,11 +178,35 @@ bool is_consistent(grid_t *grid);
 
 /**
  * @fn bool is_valid(grid_t *grid)
- * @brief Function that check if a grid is valid. A valid grid is consistent grid whithout any grey
- * cell
+ * @brief Function that check if a grid is valid. A valid grid is consistent
+ * grid whithout any grey cell
  * @param grid The grid to check
  * @return true is the grid is valid, false otherwise
  */
 bool is_valid(grid_t *grid);
+
+/**
+ * @fn void grid_select_best_choice(grid_t* g, int *i, int *j)
+ * @brief This function will support the heuristics during the resolution of a
+ * grid. It will select the best cell to make an arbitrary choice.
+ * The objective is to find the cell that should have the most impact if its
+ * color should change.
+ * @param g The grid
+ * @param i The row index of the best cell
+ * @param j The column index of the best cell
+ * @return void
+ * @note The the choice is return by the i and j pointers.
+ */
+void grid_select_best_choice(grid_t *g, int *i, int *j);
+
+/**
+ * @fn grid_copy(grid_t *gs, grid_t *gd)
+ * @brief Make a deep copy of a grid
+ * @param gs The source grid
+ * @param gd The destination grid
+ * @return void
+ * @note The source grid and the destination grid must have the same size.
+ */
+void grid_copy(grid_t *gs, grid_t *gd);
 
 #endif

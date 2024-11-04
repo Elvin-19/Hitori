@@ -68,11 +68,16 @@ CU_ErrorCode grid_run_test(CU_pSuite pSuiteGrid) {
     return CU_get_error();
   }
 
-  if ((NULL == CU_add_test(pSuiteGrid, "Grid allocation             ", test_allocate_grid)) ||
-      (NULL == CU_add_test(pSuiteGrid, "Get / Set value in the grid ", test_set_get_value)) ||
-      (NULL == CU_add_test(pSuiteGrid, "Get / Set color in the grid ", test_set_get_color)) ||
-      (NULL == CU_add_test(pSuiteGrid, "Consistency of the grid     ", test_is_consistent)) ||
-      (NULL == CU_add_test(pSuiteGrid, "Validity of the grid        ", test_is_valid))) {
+  if ((NULL == CU_add_test(pSuiteGrid, "Grid allocation             ",
+                           test_allocate_grid)) ||
+      (NULL == CU_add_test(pSuiteGrid, "Get / Set value in the grid ",
+                           test_set_get_value)) ||
+      (NULL == CU_add_test(pSuiteGrid, "Get / Set color in the grid ",
+                           test_set_get_color)) ||
+      (NULL == CU_add_test(pSuiteGrid, "Consistency of the grid     ",
+                           test_is_consistent)) ||
+      (NULL == CU_add_test(pSuiteGrid, "Validity of the grid        ",
+                           test_is_valid))) {
     CU_cleanup_registry();
     return CU_get_error();
   }

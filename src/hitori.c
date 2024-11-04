@@ -6,10 +6,12 @@ configuration_t config;
 
 static configuration_t parameter_parser(int argc, char **argv) {
   // Option parser structure
-  struct option long_options[] = {
-      {"help", no_argument, 0, 'h'},         {"verbose", no_argument, 0, 'v'},
-      {"output", required_argument, 0, 'o'}, {"all", no_argument, 0, 'a'},
-      {"unique", no_argument, 0, 'u'},       {"generate", optional_argument, 0, 'g'}};
+  struct option long_options[] = {{"help", no_argument, 0, 'h'},
+                                  {"verbose", no_argument, 0, 'v'},
+                                  {"output", required_argument, 0, 'o'},
+                                  {"all", no_argument, 0, 'a'},
+                                  {"unique", no_argument, 0, 'u'},
+                                  {"generate", optional_argument, 0, 'g'}};
 
   configuration_t configuration = {SOLVER_MODE, -1, false, false, false, false};
 
@@ -18,7 +20,8 @@ static configuration_t parameter_parser(int argc, char **argv) {
   int output_fd;
 
   // Parameter parser
-  while ((opt = getopt_long(argc, argv, "hvo:aug::", long_options, &opt_index)) != -1) {
+  while ((opt = getopt_long(argc, argv, "hvo:aug::", long_options,
+                            &opt_index)) != -1) {
     switch (opt) {
     case 'h':
       printf("Usage: hitori [-a|-o FILE|-v|-h] FILE \n");
@@ -53,7 +56,7 @@ static configuration_t parameter_parser(int argc, char **argv) {
       dup2(output_fd, STDOUT_FILENO);
       break;
     case 'a':
-      configuration.all = true;
+      configuration.all = MODE_ALL;
       break;
     case 'u':
       configuration.unique = true;
@@ -65,7 +68,8 @@ static configuration_t parameter_parser(int argc, char **argv) {
         break;
       }
       configuration.generation_grid_size = atoi(optarg);
-      if ((configuration.generation_grid_size < 3) || (configuration.generation_grid_size > 15)) {
+      if ((configuration.generation_grid_size < 3) ||
+          (configuration.generation_grid_size > 15)) {
         perror("The size of the grid is not "
                "comprised between 3 and 15");
         exit(EXIT_FAILURE);

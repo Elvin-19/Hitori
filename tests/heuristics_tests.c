@@ -68,11 +68,14 @@ CU_ErrorCode heuristics_run_test(CU_pSuite pSuiteHeuristics) {
     return CU_get_error();
   }
 
-  if ((NULL == CU_add_test(pSuiteHeuristics, "Test heuristic 1 : all_white_around_black       ",
+  if ((NULL == CU_add_test(pSuiteHeuristics,
+                           "Test heuristic 1 : all_white_around_black       ",
                            all_white_around_black_test)) ||
-      (NULL == CU_add_test(pSuiteHeuristics, "Test heuristic 2 : sandwiched_number            ",
+      (NULL == CU_add_test(pSuiteHeuristics,
+                           "Test heuristic 2 : sandwiched_number            ",
                            sandwiched_number_test)) ||
-      (NULL == CU_add_test(pSuiteHeuristics, "Test heuristic 3 : no_two_white_with_same_value ",
+      (NULL == CU_add_test(pSuiteHeuristics,
+                           "Test heuristic 3 : no_two_white_with_same_value ",
                            no_two_white_with_same_value_test))) {
     CU_cleanup_registry();
     return CU_get_error();

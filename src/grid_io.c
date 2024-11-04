@@ -41,6 +41,11 @@ void file_parser(grid_t *grid, FILE *grid_file) {
   int i = 1, j = 0;
   do {
     c = (char) fgetc(grid_file);
+    if ((c == '#') && (j == 0)) {
+      do {
+        c = (char) fgetc(grid_file);
+      } while ((c != '\n') && (c != EOF));
+    }
     if (i == size) {
       // Autorizing the last line of the file to be empty
       if ((c = (char) fgetc(grid_file)) == EOF) {
@@ -51,10 +56,7 @@ void file_parser(grid_t *grid, FILE *grid_file) {
       grid_free(grid);
       exit(EXIT_FAILURE);
     }
-    if ((c == '#') && (j == 0)) {
-      while ((c = (char) fgetc(grid_file)) != '\n')
-        ;
-    }
+
     else if ((c == '\n')) {
       if (j != size) {
         fprintf(stderr, "Invalid format in the line %d\n", i);

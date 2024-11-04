@@ -15,7 +15,8 @@
 
 /**
  * @fn void grid_generate(grid_t *g)
- * @brief Generate a grid with random values. The grid's size is defined by the user.
+ * @brief Generate a grid with random values. The grid's size is defined by the
+ * user.
  * @param g The grid to fill with random values.
  */
 void grid_generate(grid_t *g);

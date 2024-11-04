@@ -11,19 +11,23 @@ bool all_white_around_black(grid_t *g) {
   for (int i = 0; i < g->size; i++) {
     for (int j = 0; j < g->size; j++) {
       if (get_color(i, j, g) & BLACK_COLOR) {
-        if ((!is_index_oob(i - 1, j, g)) && (get_color(i - 1, j, g) & ~WHITE_COLOR)) {
+        if ((!is_index_oob(i - 1, j, g)) &&
+            (get_color(i - 1, j, g) & ~WHITE_COLOR)) {
           applied = true;
           set_color(i - 1, j, g, WHITE_COLOR);
         }
-        if ((!is_index_oob(i + 1, j, g)) && (get_color(i + 1, j, g) & ~WHITE_COLOR)) {
+        if ((!is_index_oob(i + 1, j, g)) &&
+            (get_color(i + 1, j, g) & ~WHITE_COLOR)) {
           applied = true;
           set_color(i + 1, j, g, WHITE_COLOR);
         }
-        if ((!is_index_oob(i, j - 1, g)) && (get_color(i, j - 1, g) & ~WHITE_COLOR)) {
+        if ((!is_index_oob(i, j - 1, g)) &&
+            (get_color(i, j - 1, g) & ~WHITE_COLOR)) {
           applied = true;
           set_color(i, j - 1, g, WHITE_COLOR);
         }
-        if ((!is_index_oob(i, j + 1, g)) && (get_color(i, j + 1, g) & ~WHITE_COLOR)) {
+        if ((!is_index_oob(i, j + 1, g)) &&
+            (get_color(i, j + 1, g) & ~WHITE_COLOR)) {
           applied = true;
           set_color(i, j + 1, g, WHITE_COLOR);
         }
@@ -89,7 +93,8 @@ bool two_consecutive_values(grid_t *g) {
     for (int j = 0; j < g->size; j++) {
       if ((j < g->size - 1) && (get_value(i, j, g) == get_value(i, j + 1, g))) {
         for (k = 0; k < g->size; k++) {
-          if ((k != j) && (k != (j + 1)) && (get_value(i, j, g) == get_value(i, k, g)) &&
+          if ((k != j) && (k != (j + 1)) &&
+              (get_value(i, j, g) == get_value(i, k, g)) &&
               (get_color(i, k, g) != BLACK_COLOR)) {
             applied = true;
             set_color(i, k, g, BLACK_COLOR);
@@ -99,7 +104,8 @@ bool two_consecutive_values(grid_t *g) {
 
       if ((i < g->size - 1) && (get_value(i, j, g) == get_value(i + 1, j, g))) {
         for (k = 0; k < g->size; k++) {
-          if ((k != i) && (k != (i + 1)) && (get_value(i, j, g) == get_value(k, j, g)) &&
+          if ((k != i) && (k != (i + 1)) &&
+              (get_value(i, j, g) == get_value(k, j, g)) &&
               (get_color(k, j, g) != BLACK_COLOR)) {
             applied = true;
             set_color(k, j, g, BLACK_COLOR);
@@ -116,7 +122,8 @@ bool avoid_partition(grid_t *g) {
   for (int i = 0; i < g->size; i++) {
     for (int j = 0; j < g->size; j++) {
       if (get_color(i, j, g) & BLACK_COLOR) {
-        if ((!is_index_oob(i - 1, j - 1, g)) && (get_color(i - 1, j - 1, g) & GREY_COLOR)) {
+        if ((!is_index_oob(i - 1, j - 1, g)) &&
+            (get_color(i - 1, j - 1, g) & GREY_COLOR)) {
           set_color(i - 1, j - 1, g, BLACK_COLOR);
           if (!is_consistent(g)) {
             set_color(i - 1, j - 1, g, WHITE_COLOR);
@@ -128,7 +135,8 @@ bool avoid_partition(grid_t *g) {
         }
       }
 
-      if ((!is_index_oob(i + 1, j - 1, g)) && (get_color(i + 1, j - 1, g) & GREY_COLOR)) {
+      if ((!is_index_oob(i + 1, j - 1, g)) &&
+          (get_color(i + 1, j - 1, g) & GREY_COLOR)) {
         set_color(i + 1, j - 1, g, BLACK_COLOR);
         if (!is_consistent(g)) {
           set_color(i + 1, j - 1, g, WHITE_COLOR);
@@ -139,7 +147,8 @@ bool avoid_partition(grid_t *g) {
         }
       }
 
-      if ((!is_index_oob(i - 1, j + 1, g)) && (get_color(i - 1, j + 1, g) & GREY_COLOR)) {
+      if ((!is_index_oob(i - 1, j + 1, g)) &&
+          (get_color(i - 1, j + 1, g) & GREY_COLOR)) {
         set_color(i - 1, j + 1, g, BLACK_COLOR);
         if (!is_consistent(g)) {
           set_color(i - 1, j + 1, g, WHITE_COLOR);
@@ -151,7 +160,8 @@ bool avoid_partition(grid_t *g) {
       }
 
       if (get_color(i, j, g) & BLACK_COLOR) {
-        if ((!is_index_oob(i + 1, j + 1, g)) && (get_color(i + 1, j + 1, g) & GREY_COLOR)) {
+        if ((!is_index_oob(i + 1, j + 1, g)) &&
+            (get_color(i + 1, j + 1, g) & GREY_COLOR)) {
           set_color(i + 1, j + 1, g, BLACK_COLOR);
           if (!is_consistent(g)) {
             set_color(i + 1, j + 1, g, WHITE_COLOR);
