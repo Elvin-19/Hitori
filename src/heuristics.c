@@ -185,7 +185,6 @@ void apply_heuristics(grid_t *g) {
     applied = no_two_white_with_same_value(g) || applied;
     applied = avoid_partition(g) || applied;
     if (!is_consistent(g)) {
-      printf("The grid isn't resolvable. \n");
       break;
     }
   } while (applied);

@@ -169,6 +169,14 @@ void grid_free(grid_t *grid);
 void grid_print(grid_t *grid, FILE *fd);
 
 /**
+ * @fn void grid_reset_research_bit(grid_t *g)
+ * @brief Put the research bit of all the cells in a grid to 0
+ * @param g The grid
+ * @return void
+ */
+void grid_reset_research_bit(grid_t *g);
+
+/**
  * @fn bool is_index_oob(int i, int j,
  * @brief Check if a grid is consistent (all the rules are respected)
  * @param grid The grid to check
@@ -191,11 +199,15 @@ bool is_valid(grid_t *grid);
  * grid. It will select the best cell to make an arbitrary choice.
  * The objective is to find the cell that should have the most impact if its
  * color should change.
+ * The actual algorithm select the cell that has the most cells with the same
+ * value in its row and column.
  * @param g The grid
  * @param i The row index of the best cell
  * @param j The column index of the best cell
  * @return void
+ * @note The cell selected isn't modified in the function.
  * @note The the choice is return by the i and j pointers.
+ * @note The function cannot select a cell that has the research bit set.
  */
 void grid_select_best_choice(grid_t *g, int *i, int *j);
 
@@ -205,6 +217,8 @@ void grid_select_best_choice(grid_t *g, int *i, int *j);
  * @param gs The source grid
  * @param gd The destination grid
  * @return void
+ * @note The function will use the research bit to not select the same cell
+ * several times
  * @note The source grid and the destination grid must have the same size.
  */
 void grid_copy(grid_t *gs, grid_t *gd);

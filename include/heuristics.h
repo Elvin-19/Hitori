@@ -1,3 +1,6 @@
+#ifndef HEURISTICSH
+#define HEURISTICSH
+
 #include <fcntl.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -61,3 +64,5 @@ bool avoid_partition(grid_t *g);
  * @return void
  */
 void apply_heuristics(grid_t *g);
+
+#endif

@@ -51,7 +51,7 @@ void file_parser(grid_t *grid, FILE *grid_file) {
       if ((c = (char) fgetc(grid_file)) == EOF) {
         break;
       }
-      fprintf(stderr, "Invalid format in the file, to "
+      fprintf(stderr, "Invalid format in the file, too "
                       "many lines\n");
       grid_free(grid);
       exit(EXIT_FAILURE);

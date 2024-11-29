@@ -120,9 +120,17 @@ static configuration_t parameter_parser(int argc, char **argv) {
   return configuration;
 }
 
+void binary_print(cell_t c) {
+  for (int i = 7; i >= 0; i--) {
+    printf("%d", (c >> i) & 0x1);
+  }
+}
+
 int main(int argc, char *argv[]) {
+  int debug = 0;
 #ifdef DEBUG
   printf("====== DEBUG MODE ======\n");
+  debug = 1;
 #endif
 
   config = parameter_parser(argc, argv);
@@ -130,7 +138,8 @@ int main(int argc, char *argv[]) {
 
   if (config.mode == GENERATION_MODE) {
     grid_generate(&grid);
-    apply_heuristics(&grid);
+
+    // Put code below
     grid_print(&grid, stdout);
     return 0;
   }
@@ -144,15 +153,31 @@ int main(int argc, char *argv[]) {
     }
 
     file_parser(&grid, f);
-    grid_print(&grid, stdout);
-    printf("\n");
 
     // Put code here
-    apply_heuristics(&grid);
-    grid_print(&grid, stdout);
+    // grid_print(&grid, stdout);
+
+    grid_t *resolved_grid = NULL;
+    resolved_grid = grid_solver(&grid, config.all, 1);
+
+    if (resolved_grid == NULL) {
+      fprintf(stderr, "The grid solver has not found any solution\n");
+      exit(EXIT_FAILURE);
+    }
+
+    grid_free(&grid);
+    if (resolved_grid != NULL) {
+      grid_print(resolved_grid, stdout);
+    }
+    else {
+      fprintf(stderr, "The grid not null\n");
+    }
+
+    grid_free(resolved_grid);
+    resolved_grid = NULL;
 
     fclose(f);
-    grid_free(&grid);
+
     return 0;
   }
 }

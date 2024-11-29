@@ -143,6 +143,14 @@ void grid_print(grid_t *grid, FILE *fd) {
   }
 }
 
+void grid_reset_research_bit(grid_t *g) {
+  for (int i = 0; i < g->size; i++) {
+    for (int j = 0; j < g->size; j++) {
+      g->grid[i][j] &= ~RESEARCH_MASK;
+    }
+  }
+}
+
 /**
  * @brief Check if for a cell, the first rule of consistency is respected :
  *    - At most one occurrence of a number colored in white in any line or
@@ -209,17 +217,20 @@ static void path_search(int i, int j, grid_t *grid) {
 }
 
 /**
- * @brief Search for the first non black cell in the grid. This sub-function is
- * used to start the path search on a white cell
+ * @fn static void search_non_color_cell(int *i, int *j, grid_t *grid, color_t
+ * color)
+ * @brief Search for the first cell in the grid that is not colored in the given
+ * color.
  * @param i The row index
  * @param j The column index
  * @param grid The grid
+ * @param color The color that we want to avoid
  * @return void
  */
-static void search_non_black_cell(int *i, int *j, grid_t *grid) {
+static void search_non_color_cell(int *i, int *j, grid_t *grid, color_t color) {
   for (*i = 0; *i < grid->size; (*i)++) {
     for (*j = 0; *j < grid->size; (*j)++) {
-      if (get_color(*i, *j, grid) & ~BLACK_COLOR) {
+      if (get_color(*i, *j, grid) & ~color) {
         return;
       }
     }
@@ -235,10 +246,14 @@ static void search_non_black_cell(int *i, int *j, grid_t *grid) {
  * @return void
  */
 static bool is_all_white_reachable(grid_t *grid) {
+  grid_t grid_save;
+  grid_allocate(&grid_save, grid->size);
+  grid_copy(grid, &grid_save);
+  grid_reset_research_bit(grid);
   int i = 0, j = 0;
   bool return_value = true;
 
-  search_non_black_cell(&i, &j, grid);
+  search_non_color_cell(&i, &j, grid, BLACK_COLOR);
 
   path_search(i, j, grid);
 
@@ -254,6 +269,9 @@ static bool is_all_white_reachable(grid_t *grid) {
       }
     }
   }
+
+  grid_copy(&grid_save, grid);
+  grid_free(&grid_save);
   return return_value;
 }
 
@@ -312,11 +330,14 @@ static int count_value_in_row_column(grid_t *g, int i, int j) {
 }
 
 void grid_select_best_choice(grid_t *g, int *i, int *j) {
-  int max_count = 0;
+  int max_count = -1;
   int current_count;
-  for (int k = 0; k < g->size; k++) {
-    for (int l = 0; l < g->size; l++) {
-      if (get_color(k, l, g) & GREY_COLOR) {
+  int k, l;
+  // Search for the first grey cell of the grid to start the research
+  for (k = 0; k < g->size; k++) {
+    for (l = 0; l < g->size; l++) {
+      if ((get_color(k, l, g) & GREY_COLOR) &&
+          (g->grid[k][l] & ~RESEARCH_MASK)) {
         current_count = count_value_in_row_column(g, k, l);
         if (current_count > max_count) {
           *i = k;
@@ -325,6 +346,10 @@ void grid_select_best_choice(grid_t *g, int *i, int *j) {
         }
       }
     }
+  }
+  if (max_count == -1) {
+    *i = -1;
+    *j = -1;
   }
 }
 

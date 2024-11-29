@@ -31,6 +31,7 @@ test: clean
 	@$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -o ${TEST_TARGET} $(TESTS_OBJ) $(SRC_OBJ) $(LDLIBS)
 	@echo "=> Compliation is complete, launching the tests ..."
 	@./${TEST_TARGET}
+	@make clean > /dev/null
 
 debug: clean
 	@echo "=> Compiling the final target in debug mode ..."
