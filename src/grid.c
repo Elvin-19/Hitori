@@ -336,8 +336,7 @@ void grid_select_best_choice(grid_t *g, int *i, int *j) {
   // Search for the first grey cell of the grid to start the research
   for (k = 0; k < g->size; k++) {
     for (l = 0; l < g->size; l++) {
-      if ((get_color(k, l, g) & GREY_COLOR) &&
-          (g->grid[k][l] & ~RESEARCH_MASK)) {
+      if ((get_color(k, l, g) & GREY_COLOR)) {
         current_count = count_value_in_row_column(g, k, l);
         if (current_count > max_count) {
           *i = k;

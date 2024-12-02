@@ -137,6 +137,7 @@ int main(int argc, char *argv[]) {
   grid_t grid;
 
   if (config.mode == GENERATION_MODE) {
+
     grid_generate(&grid);
 
     // Put code below
@@ -157,25 +158,13 @@ int main(int argc, char *argv[]) {
     // Put code here
     // grid_print(&grid, stdout);
 
-    grid_t *resolved_grid = NULL;
-    resolved_grid = grid_solver(&grid, config.all, 1);
-
-    if (resolved_grid == NULL) {
+    if (grid_solver(&grid, config.mode) == NULL) {
       fprintf(stderr, "The grid solver has not found any solution\n");
       exit(EXIT_FAILURE);
     }
 
     grid_free(&grid);
-    if (resolved_grid != NULL) {
-      grid_print(resolved_grid, stdout);
-    }
-    else {
-      fprintf(stderr, "The grid not null\n");
-    }
-
-    grid_free(resolved_grid);
-    resolved_grid = NULL;
-
+    printf("Number of solutions found : %d\n", nb_solution);
     fclose(f);
 
     return 0;

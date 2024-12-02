@@ -21,6 +21,12 @@
 typedef enum { MODE_FIRST, MODE_ALL } solving_mode_t;
 
 /**
+ * @var int nb_solution
+ * @brief The number of solutions found by the program
+ */
+static int nb_solution = 5;
+
+/**
  * @fn grid_t *grid_solver(grid_t *grid, const mode_t mode)
  * @brief Solve a grid. If mode is MODE_FIRST, the program will only search for
  * one solution, if mode is MODE_ALL, the program will search for all possible
@@ -31,6 +37,6 @@ typedef enum { MODE_FIRST, MODE_ALL } solving_mode_t;
  * @note If the grid isn't solvable, the function will return an inconsistent
  * grid
  */
-grid_t *grid_solver(grid_t *grid, const solving_mode_t mode, int num_appel);
+grid_t *grid_solver(grid_t *grid, const solving_mode_t mode);
 
 #endif
