@@ -1,14 +1,9 @@
-#ifndef GLOBALLIBS
-#define GLOBALIBS
-
 #include <fcntl.h>
 #include <getopt.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-
-#endif
 
 #ifndef HITORIH
 #define HITORIH
@@ -36,11 +31,11 @@ typedef struct configuration {
   solving_mode_t all;
   bool unique;
   bool output;
+  FILE *output_file;
 
 } configuration_t;
 
 extern configuration_t config;
-
 /**
  * @def GENERATION_MODE
  * @brief Define an arbitrary value for generation mode

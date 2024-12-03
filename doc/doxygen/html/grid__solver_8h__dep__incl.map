@@ -1,0 +1,17 @@
+<map id="/home/elvin/Documents/LLP/hitori/include/grid_solver.h" name="/home/elvin/Documents/LLP/hitori/include/grid_solver.h">
+<area shape="rect" id="Node000001" title="This file contains the solving functions." alt="" coords="212,5,389,60"/>
+<area shape="rect" id="Node000002" href="$grid__solver__test_8h.html" title="Unit tests for the grid_solver module." alt="" coords="5,108,183,163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,68,149,110,147,106,234,63"/>
+<area shape="rect" id="Node000003" href="$hitori_8h.html" title="The main file of the program. Do the argument parsing." alt="" coords="207,115,394,155"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="294,74,296,115,291,115,289,74"/>
+<area shape="rect" id="Node000007" href="$grid__solver_8c.html" title="Implementation of the solving functions." alt="" coords="419,108,596,163"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="368,63,455,106,452,110,365,68"/>
+<area shape="poly" id="edge6_Node000003_Node000001" title=" " alt="" coords="306,101,306,60,311,60,312,101"/>
+<area shape="rect" id="Node000004" href="$generate_8h.html" title="Functions to generate a grid." alt="" coords="195,211,406,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="295,169,296,211,291,211,289,169"/>
+<area shape="rect" id="Node000006" href="$grid_8c.html" title="Implementation of functions to manipulate a grid." alt="" coords="431,211,608,251"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="358,158,476,208,474,213,356,163"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="307,197,305,155,311,155,312,197"/>
+<area shape="rect" id="Node000005" href="$generate_8c.html" title="Implementation of functions to generate a grid." alt="" coords="209,299,392,339"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="303,265,303,298,298,298,298,265"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="/home/elvin/Documents/LLP/hitori/include/generate.h" name="/home/elvin/Documents/LLP/hitori/include/generate.h">
+<area shape="rect" id="Node000001" title="Functions to generate a grid." alt="" coords="89,5,299,45"/>
+<area shape="rect" id="Node000002" href="$hitori_8h.html" title="The main file of the program. Do the argument parsing." alt="" coords="101,93,287,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,59,189,93,184,93,183,59"/>
+<area shape="rect" id="Node000007" href="$generate_8c.html" title="Implementation of functions to generate a grid." alt="" coords="312,93,495,133"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="254,48,359,91,356,96,252,53"/>
+<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="200,80,199,46,204,46,205,80"/>
+<area shape="rect" id="Node000003" href="$grid__solver_8h.html" title="This file contains the solving functions." alt="" coords="105,181,283,236"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="188,147,188,181,183,181,183,147"/>
+<area shape="rect" id="Node000006" href="$grid_8c.html" title="Implementation of functions to manipulate a grid." alt="" coords="307,189,484,229"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="248,137,356,186,354,191,246,142"/>
+<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="200,168,199,134,204,133,206,168"/>
+<area shape="rect" id="Node000004" href="$grid__solver__test_8h.html" title="Unit tests for the grid_solver module." alt="" coords="5,284,183,339"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="160,248,122,286,118,282,156,244"/>
+<area shape="rect" id="Node000005" href="$grid__solver_8c.html" title="Implementation of the solving functions." alt="" coords="207,284,384,339"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="232,244,271,282,267,286,229,248"/>
+</map>

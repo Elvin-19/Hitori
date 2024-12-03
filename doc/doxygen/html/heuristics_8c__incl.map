@@ -1,0 +1,17 @@
+<map id="/home/elvin/Documents/LLP/hitori/src/heuristics.c" name="/home/elvin/Documents/LLP/hitori/src/heuristics.c">
+<area shape="rect" id="Node000001" title="Implementation of the heuristics." alt="" coords="46,5,233,45"/>
+<area shape="rect" id="Node000002" href="$heuristics_8h.html" title="This file contains the heuristics that can be applied to a grid." alt="" coords="91,93,188,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,46,142,79,137,79,137,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,167,68,192"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="124,121,66,161,63,156,121,116"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="30,240,113,265"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="136,120,85,229,80,226,131,118"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="233,240,299,265"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="159,117,187,138,216,165,239,196,257,226,252,229,234,199,212,168,184,142,156,121"/>
+<area shape="rect" id="Node000006" href="$grid_8h.html" title="This file contains the definition of the grid type and the functions to manipulate it." alt="" coords="143,167,202,192"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="147,118,164,153,159,155,142,120"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="158,194,101,234,98,230,155,190"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="189,190,242,229,238,234,186,194"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="137,240,208,265"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="175,192,175,226,170,226,170,192"/>
+</map>

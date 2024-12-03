@@ -13,16 +13,20 @@ static configuration_t parameter_parser(int argc, char **argv) {
                                   {"unique", no_argument, 0, 'u'},
                                   {"generate", optional_argument, 0, 'g'}};
 
-  configuration_t configuration = {SOLVER_MODE, -1, false, false, false, false};
+  configuration_t configuration = {SOLVER_MODE, -1,    false, false,
+                                   false,       false, stdout};
 
   int opt_index = 0;
   int opt;
-  int output_fd;
 
   // Parameter parser
   while ((opt = getopt_long(argc, argv, "hvo:aug::", long_options,
                             &opt_index)) != -1) {
     switch (opt) {
+    // Invalid option
+    case '?':
+      fprintf(stderr, "Invalid or missing option/parameter : -%c\n", optopt);
+      exit(EXIT_FAILURE);
     case 'h':
       printf("Usage: hitori [-a|-o FILE|-v|-h] FILE \n");
       printf("       hitori -gSIZE [-u|-o FILE|-v|-h] \n");
@@ -47,18 +51,24 @@ static configuration_t parameter_parser(int argc, char **argv) {
       configuration.verbose = true;
       break;
     case 'o':
-      output_fd = open(optarg, O_CREAT | O_WRONLY);
-      if (output_fd == -1) {
+      if (optarg == NULL) {
+        perror("No output file specified");
+        exit(EXIT_FAILURE);
+      }
+      configuration.output_file = fopen(optarg, "w");
+      if (configuration.output_file == NULL) {
         perror("Cannot open output file");
         exit(EXIT_FAILURE);
       }
       configuration.output = true;
-      dup2(output_fd, STDOUT_FILENO);
       break;
     case 'a':
       configuration.all = MODE_ALL;
       break;
     case 'u':
+      fprintf(
+          stdout,
+          "The generation of grid with unique solution is not implemented.\n");
       configuration.unique = true;
       break;
     case 'g':
@@ -127,10 +137,8 @@ void binary_print(cell_t c) {
 }
 
 int main(int argc, char *argv[]) {
-  int debug = 0;
 #ifdef DEBUG
   printf("====== DEBUG MODE ======\n");
-  debug = 1;
 #endif
 
   config = parameter_parser(argc, argv);
@@ -141,11 +149,11 @@ int main(int argc, char *argv[]) {
     grid_generate(&grid);
 
     // Put code below
-    grid_print(&grid, stdout);
+    grid_print(&grid, config.output_file);
+    grid_free(&grid);
     return 0;
   }
   else {
-    // Testing the grid / grid_io
     FILE *f;
     f = fopen(argv[argc - 1], "r");
     if (f == NULL) {
@@ -155,17 +163,14 @@ int main(int argc, char *argv[]) {
 
     file_parser(&grid, f);
 
-    // Put code here
-    // grid_print(&grid, stdout);
-
     if (grid_solver(&grid, config.mode) == NULL) {
       fprintf(stderr, "The grid solver has not found any solution\n");
       exit(EXIT_FAILURE);
     }
 
     grid_free(&grid);
-    printf("Number of solutions found : %d\n", nb_solution);
     fclose(f);
+    fclose(config.output_file);
 
     return 0;
   }
