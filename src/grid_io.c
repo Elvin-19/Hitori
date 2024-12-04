@@ -31,6 +31,12 @@ void file_parser(grid_t *grid, FILE *grid_file) {
     }
   }
 
+  if ((size < 3) || (size > MAX_GRID_SIZE)) {
+    fprintf(stderr,
+            "Invalid format in the file, the grid is too small or too big\n");
+    exit(EXIT_FAILURE);
+  }
+
   grid_allocate(grid, size);
   for (int i = 0; i < size; i++) {
     grid->grid[0][i] = 0x00;

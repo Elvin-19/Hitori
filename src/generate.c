@@ -44,6 +44,7 @@ void grid_generate(grid_t *g) {
       else {
         counter = 0;
       }
+      // The choice of the number 10 is arbitrary
       if (counter >= 10) {
         counter = 0;
         break;

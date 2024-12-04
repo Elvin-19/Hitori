@@ -163,49 +163,6 @@ void grid_reset_research_bit(grid_t *g) {
 }
 
 /**
- * @brief Check if for a cell, the first rule of consistency is respected :
- *    - At most one occurrence of a number colored in white in any line or
- *      column
- * @param i The row index
- * @param j The column index
- * @param grid The grid
- * @return true if the rule is respected, false otherwise
- */
-static bool is_column_line_consistent(int i, int j, grid_t *grid) {
-  char original_value = grid_char_decode(grid->grid[i][j]);
-  for (int k = 0; k < grid->size; k++) {
-    // Check the line
-    if ((j != k) && (grid_char_decode(grid->grid[i][k]) == original_value) &&
-        (get_color(i, k, grid) & WHITE_COLOR)) {
-      return false;
-    }
-    // Check the column
-    if ((i != k) && (grid_char_decode(grid->grid[k][j]) == original_value) &&
-        (get_color(k, j, grid) & WHITE_COLOR)) {
-      return false;
-    }
-  }
-  return true;
-}
-
-/**
- * @brief Check if for a cell, the second rule of consistency is respected :
- *    - No two black cells are adjacent, neither horizontally nor vertically
- * @param i The row index
- * @param j The column index
- * @param grid The grid
- * @return true if the rule is respected, false otherwise
- * @note This function is made to be use in loop, so we will check only at
- * i+1 and j+1 because i-1 and j-1 has already been tested (if not, they are
- * not black)
- */
-static bool is_consecutive_black(int i, int j, grid_t *grid) {
-  return !(((i + 1) < grid->size) &&
-           (get_color(i + 1, j, grid) & BLACK_COLOR)) &&
-         !(((j + 1) < grid->size) && (get_color(i, j + 1, grid) & BLACK_COLOR));
-}
-
-/**
  * @brief Recursive function to search for all the white cells reachable
  * from a cell
  * @param i The row index
@@ -246,6 +203,49 @@ static void search_non_color_cell(int *i, int *j, grid_t *grid, color_t color) {
       }
     }
   }
+}
+
+/**
+ * @brief Check if for a cell, the first rule of consistency is respected :
+ *    - At most one occurrence of a number colored in white in any line or
+ *      column
+ * @param i The row index
+ * @param j The column index
+ * @param grid The grid
+ * @return true if the rule is respected, false otherwise
+ */
+static bool is_column_line_consistent(int i, int j, grid_t *grid) {
+  char original_value = grid_char_decode(grid->grid[i][j]);
+  for (int k = 0; k < grid->size; k++) {
+    // Check the line
+    if ((j != k) && (grid_char_decode(grid->grid[i][k]) == original_value) &&
+        (get_color(i, k, grid) & WHITE_COLOR)) {
+      return false;
+    }
+    // Check the column
+    if ((i != k) && (grid_char_decode(grid->grid[k][j]) == original_value) &&
+        (get_color(k, j, grid) & WHITE_COLOR)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * @brief Check if for a cell, the second rule of consistency is respected :
+ *    - No two black cells are adjacent, neither horizontally nor vertically
+ * @param i The row index
+ * @param j The column index
+ * @param grid The grid
+ * @return true if the rule is respected, false otherwise
+ * @note This function is made to be use in loop, so we will check only at
+ * i+1 and j+1 because i-1 and j-1 has already been tested (if not, they are
+ * not black)
+ */
+static bool is_consecutive_black(int i, int j, grid_t *grid) {
+  return !(((i + 1) < grid->size) &&
+           (get_color(i + 1, j, grid) & BLACK_COLOR)) &&
+         !(((j + 1) < grid->size) && (get_color(i, j + 1, grid) & BLACK_COLOR));
 }
 
 /**

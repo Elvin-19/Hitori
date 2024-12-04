@@ -17,8 +17,17 @@ grid_t *grid_solver(grid_t *grid, const solving_mode_t mode) {
 
   if (is_valid(grid)) {
     nb_solution++;
-
-    config.all ? fprintf(config.output_file, "Solution %d\n", nb_solution) : 0;
+#ifdef DEBUG
+    if (mode == MODE_ALL) {
+      printf("mode all\n");
+    }
+    else {
+      printf("mode first\n");
+    }
+#endif
+    (mode == MODE_ALL)
+        ? fprintf(config.output_file, "Solution %d\n", nb_solution)
+        : 0;
     grid_print(grid, config.output_file);
     return grid;
   }
@@ -34,22 +43,26 @@ grid_t *grid_solver(grid_t *grid, const solving_mode_t mode) {
 
   if ((i == -1) && (j == -1)) {
     grid_free(solution_grid);
+    free(solution_grid);
     return NULL;
   }
 
   set_color(i, j, grid, WHITE_COLOR);
   if ((grid_solver(grid, mode) != NULL) && (mode == MODE_FIRST)) {
     grid_free(solution_grid);
+    free(solution_grid);
     return grid;
   }
 
   set_color(i, j, solution_grid, BLACK_COLOR);
   if ((grid_solver(solution_grid, mode) != NULL) && (mode == MODE_FIRST)) {
-    grid_free(solution_grid);
-    return grid;
+    grid_free(grid);
+    free(grid);
+    return solution_grid;
   }
 
   grid_free(solution_grid);
+  free(solution_grid);
 
-  return NULL;
+  return grid;
 }

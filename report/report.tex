@@ -1,0 +1,161 @@
+\documentclass[a4paper, 12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{graphicx} 
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Configuration de la page
+\geometry{margin=2.3cm}
+
+% Configuration pour le code source
+\lstset{
+    basicstyle=\ttfamily\small,
+    frame=single,
+    breaklines=true,
+    numberstyle=\tiny,
+    numbersep=5pt,
+    backgroundcolor=\color{gray!10},
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red!60!black}
+}
+
+% Informations de l'en-tête
+
+
+\begin{document}
+
+% Page de titre
+\begin{titlepage}
+    \centering
+    \vspace*{5cm} % Ajuster l'espacement vertical
+    {\Huge \textbf{Rapport de projet Hitori} \par} % Titre principal
+    \vspace{2cm}
+    {\Large \textbf{Elvin MAUBERT} \par} % Auteur
+    \vspace{2cm}
+    {\Large \textbf{\today} \par} % Date
+\end{titlepage}
+\newpage
+\tableofcontents
+\newpage
+
+% ------------------------- Avancement du projet -------------------------
+\section{Avancement du projet}
+Dans cette section, j'aborderai les principaux aspects du projet qui ne sont pas 100\% fonctionnels. Tous les aspects et fonctionnalités non cités ci-dessous peuvent être considérés comme finis et complètement fonctionnels.
+
+\subsection{Parser de grilles}
+Mon parser de grille fonctionne. Il est capable de charger tous les fichiers corrects. \\
+Il est également capable de repérer un grand nombre d'erreurs dans les fichiers d'entrée. Cependant, certaines erreurs ne sont pas détectées, comme par exemple 
+\begin{itemize}
+    \item Dans certains cas, les commentaires ne sont pas correctement détectés par le parser et provoquent donc une erreur.
+    \item Le parser n'accepte pas les caractères en dehors de 1-9,A-F mais accepte les caractères plus grand que la taille de la grille alors que c'est interdit.
+    \item Le parser ne gère pas les fichiers vides.
+\end{itemize}
+
+\subsection{Optimisation}
+Je n'ai malheureusement pas eu le temps d'optimiser mon programme pour limiter les temps de calcul. Cela n'a pas d'impact visible pour la majeure partie du projet, sauf lors de la génération de grille où les grilles de grandes tailles peuvent prendre quelques secondes à être générées. 
+
+\subsection{Tests unitaires}
+Pour faire mes tests, j'ai utilisé la librairie CUnit qui est une librairie externe. Elle nécessite donc une installation locale sur la machine. Cela pose des problèmes de compatibilité qui peuvent vous créer des erreurs de compilations, ou des erreurs dans les tests.  \\
+Ce problème vient de mon choix de librairie qui était probablement mauvais. Pour corriger ce problème, deux solutions s'offraient à moi. Je pouvais inclure les fichiers de la librairie nécessaires à mes tests dans le code du projet. C'est d'ailleurs ce que j'ai tenté de faire mais sans succès malheureusement. J'aurais aussi pu refaire ma batterie de tests avec une autre librairie mais m'étant rendu compte du problème assez tard, la charge de travail aurait été conséquente et j'ai donc pris la décision de privilégier mon avancement sur le projet.
+
+\subsection{Génération de grilles uniques}
+Je ne me suis pas risqué à tenter la génération de grille avec une seule et unique solution. Mon idée originale qui consistait à générer des grilles avec leur générateur, les résoudre avec le solveur, et recommencer tant que le solveur trouve plus d'une solution. Après avoir rejeté cette idée pour des raisons évidentes de temps de calcul astronomique, j'ai compris que cette fonctionnalité ne pourrait pas être implémentée dans les délais.
+
+\newpage
+
+% ------------------------- Consistance de la grille -------------------------
+\section{Consistance de la grille}
+Pour rappel, une grille consistante est une grille qui respecte les 3 règles ci-dessous : 
+\begin{itemize}
+    \item Au maximum une occurrence d'une valeur est coloriée en blanc dans chaque intersections de lignes et colonnes.
+    \item Chaque cellules n'a pas de voisines également noires parmi ses quatre voisins.
+    \item Aucune cellules non-noires est coupée du reste de la grille. 
+\end{itemize}
+
+La vérification de chacune de ces règles est implémentée dans les fonctions intermédiaires suivantes :
+\begin{lstlisting}[language=C]
+// Regle numero 1
+static bool is_column_line_consistent(int i, int j, grid_t *grid) ;
+// Regle numero 2
+static bool is_consecutive_black(int i, int j, grid_t *grid) ;
+// Regle numero 3
+static bool is_all_white_reachable(grid_t *grid) ;
+\end{lstlisting}
+
+L'algorithme qui appelle ces fonctions est décrit ci-dessous en pseudo-code : 
+\begin{lstlisting}
+Pour toutes les cellules c de la grille : 
+    si c est blanc :
+        Verifier la premiere regle sur la cellule c
+        Renvoyer faux si la regle n'est pas applique
+    si c est noire : 
+        Verifier la deuxieme regle sur la cellule c
+        Renvoyer faux si la regle n'est pas applique
+    Verifier la troisieme regle
+    Renvoyer faux si la regle n'est pas applique
+    Renvoyer vrai sinon    
+\end{lstlisting}
+
+
+% ------------------------- Heuristiques implémentées -------------------------
+\section{Heuristiques implémentées}
+
+Voici la liste des heuristiques implémentées dans mon programme : 
+\begin{itemize}
+    \item Une cellule noire est automatiquement entourée par 4 cellules blanches
+    \item Pour chaque cellule blanche, colorie toutes les cellules de la même valeur à noire dans la ligne et dans la colonne en question
+    \item Si une cellule est entouré par deux cellule de même valeur, colorie la cellule en blanche.
+    \item Si deux cellules de même valeur sont adjacente, toutes les cellules de même valeur sur la ligne ou colonne concerné est coloriée en noir
+    \item Il existe un chemin qui relie chaque cellules non-noires entre-elles  \\
+\end{itemize}
+J'ai fait le choix de ne pas implémenter plus d'heuristiques car d'après mes recherches, il n'existe pas vraiment d'autres heuristiques qui permettraient d'avoir un effet significatif sur la grille.  
+
+
+% ------------------------- Génération de la grille -------------------------
+
+\section{Génération des grilles}
+Dans cette section, on ne parlera que des grilles avec plusieurs solutions puisque la génération de grille unique n'est pas implémentée.\\
+Voici la méthode utilisée pour générer une grille : 
+\begin{enumerate}
+    \item Générer une grille avec des valeurs aléatoires.
+    \item Parcourir chaque case de cette grille en attribuant une couleur aléatoire à toutes les cellules grises qui ne casse pas la consistance de la grille. La couleur testé casse la consistance, la cellule est remise en gris.
+    \item Parcourir la grille en réattribuant une valeur aléatoire à toutes les cellules grises
+    \item Retour à l'étape 2 jusqu'à que la grille soit valide.\\
+\end{enumerate}
+Avec cet algorithme, il arrive régulièrement que la génération soit bloquée et que dans certaines cellules, aucune valeur ne puisse permettre de rendre la grille valide. Dans ce cas, après un certain nombre de tentatives, on génère une nouvelle grille et on recommence l'algorithme. \\ \\
+
+Je suis parfaitement conscient que cet algorithme est loin d'être optimal, il y a de nombreuses pistes pour améliorer cet algorithme. La première qui me vient en tête est qu'il n'est pas nécessaire de régénérer la grille entièrement à chaque blocage, il suffirait de régénérer la ligne et la colonne de chaque cellule grise bloquée. Cela permettrait d'améliorer la complexité de l’algorithme.
+  
+
+% ------------------------- Consistance de la grille -------------------------
+
+\section{Amélioration apportés après les assignments}
+Depuis la fin des séances de TP, j'ai apporté quelques améliorations à mon projet pour tenter d'améliorer la qualité de mon code.
+\begin{itemize}
+    \item Davantages de commentaires pour éclaircir les points les plus difficiles du programme.
+    \item J'ai chassé les fuites mémoires ce qui n'a pas été une mince affaire, nottament dans le solveur de grille. \newline
+\end{itemize}
+Cependant, il est évident que la majorité de mon temps sur cette période a été consacré à la conception des fonctionnalités qui ne l'avaient pas encore été.  
+
+% Section : Ressources et outils utilisés
+\section{Ressources et outils utilisés}
+
+De nombreux outils et ressources m'ont été utiles lors de ce projet. \\
+
+Premièrement, les sites tels que \href{https://fr.puzzle-hitori.com}{puzzle-hitori.com} ou \href{https://www.conceptispuzzles.com/index.aspx?uri=puzzle/hitori}{conceptispuzzles.com} ont été très utiles pour prendre en main les règles du jeu. J'ai le sentiment qu'avoir joué au jeu avant le début du projet m'a beaucoup aidé à appréhender le développement, et plus particulièrement la partie heuristique qui correspondait au final beaucoup à ce que j'avais appris en jouant. \\
+
+Ensuite, les outils IA ont été d'une grande aide, en particulier l'outil de complétion GitHub Copilot, qui m'a permis de générer les bouts de code les plus simples et répétitifs. L'IA m'a aussi aidé pour les parties sur lesquels j'étais moins à l'aise comme les Makefiles, la documentation ou encore les tests unitaires. \\
+
+Je l'ai mentionné plus tôt mais la librairie CUnit a été un outil très pratique pour effectuer les tests unitaires. J'avais appris à utiliser cet outil lors de ma Licence et donc les tests ont été plutôt rapides à écrire. \\
+
+Les outils de débuggages Valgrind et GDB ont eux aussi été très appréciés lors des phases de débuggage. \\
+
+L'outil Doxygen m'a permis de générer une documentation pour mon code. Cela ne m'a pas été très utile en soi, mais c'est une bonne pratique que j'ai assimilés et je l'ai donc appliquée à mon projet (pour la beauté du geste)
+
+
+
+\end{document}

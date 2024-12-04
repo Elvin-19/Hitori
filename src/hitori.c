@@ -147,32 +147,41 @@ int main(int argc, char *argv[]) {
   if (config.mode == GENERATION_MODE) {
 
     grid_generate(&grid);
-
-    // Put code below
     grid_print(&grid, config.output_file);
     grid_free(&grid);
+    fclose(config.output_file);
+
     return 0;
   }
   else {
+    int return_value = EXIT_SUCCESS;
     FILE *f;
     f = fopen(argv[argc - 1], "r");
     if (f == NULL) {
+      fclose(config.output_file);
       perror("Cannot open the input file in main");
       exit(EXIT_FAILURE);
     }
 
     file_parser(&grid, f);
-
-    if (grid_solver(&grid, config.mode) == NULL) {
+#ifdef DEBUG
+    if (config.all == MODE_ALL) {
+      printf("All mode\n");
+    }
+    else {
+      printf("First mode\n");
+    }
+#endif
+    if (grid_solver(&grid, config.all) == NULL) {
       fprintf(stderr, "The grid solver has not found any solution\n");
-      exit(EXIT_FAILURE);
+      return_value = EXIT_FAILURE;
     }
 
     grid_free(&grid);
     fclose(f);
     fclose(config.output_file);
 
-    return 0;
+    return return_value;
   }
 }
 #endif
