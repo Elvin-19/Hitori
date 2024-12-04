@@ -1,6 +1,7 @@
 # Directories
 SRC_DIR = src
 TEST_DIR = tests
+REPORT_DIR = report
 
 # Compiler flags
 CFLAGS = -std=c11 -Wall -Wextra -g
@@ -44,19 +45,26 @@ clean:
 	@echo "=> Start of the cleaning ..."
 	@make -C ${SRC_DIR} clean
 	@make -C ${TEST_DIR} clean
+	@make -C ${REPORT_DIR} clean
 	@rm -f ${TARGET}
 	@rm -f ${TEST_TARGET}
 	@echo "=> Cleaning is complete"
+
+report:
+	@echo "=> Generating the report ..."
+	@make -C ${REPORT_DIR} all
+	@echo "=> Report is generated"
 
 help:
 	@echo "Usage : make [COMMAND]"
 	@echo "By default the make command will do clean, all and run"
 	@echo "Command list :"
-	@echo "    all : Compile the executable"
-	@echo "    test : Compile and execute the tests"
-	@echo "    debug : Compile the executable in debug mode"
-	@echo "    clean : Cleaning the folder of the binary files"
-	@echo "    help : Display the help"
+	@echo "    all    : Compile the executable"
+	@echo "    test   : Compile and execute the tests"
+	@echo "    debug  : Compile the executable in debug mode"
+	@echo "    clean  : Cleaning the folder of the binary files"
+	@echo "    report : Generate the report"
+	@echo "    help   : Display the help"
 
 
-.PHONY: all test debug clean help
+.PHONY: all test debug clean help report
