@@ -44,15 +44,15 @@
 
 % ------------------------- Avancement du projet -------------------------
 \section{Avancement du projet}
-Dans cette section, j'aborderai les principaux aspects du projet qui ne sont pas 100\% fonctionnels. Tous les aspects et fonctionnalités non cités ci-dessous peuvent être considérés comme finis et complètement fonctionnels.
+Dans cette section, j'aborderai les principaux aspects du projet qui ne sont pas 100\% fonctionnels. Tous les aspects et fonctionnalités non cités ci-dessous peuvent être considérés comme finis et complètement fonctionnels (d'après mes tests évidemment).
 
-\subsection{Parser de grilles}
-Mon parser de grille fonctionne. Il est capable de charger tous les fichiers corrects. \\
+\subsection{Parseur de grilles}
+Mon parseur de grille fonctionne. Il est capable de charger tous les fichiers corrects. \\
 Il est également capable de repérer un grand nombre d'erreurs dans les fichiers d'entrée. Cependant, certaines erreurs ne sont pas détectées, comme par exemple 
 \begin{itemize}
-    \item Dans certains cas, les commentaires ne sont pas correctement détectés par le parser et provoquent donc une erreur.
-    \item Le parser n'accepte pas les caractères en dehors de 1-9,A-F mais accepte les caractères plus grand que la taille de la grille alors que c'est interdit.
-    \item Le parser ne gère pas les fichiers vides.
+    \item Dans certains cas, les commentaires ne sont pas correctement détectés par le parseur et provoquent donc une erreur.
+    \item Le parseur n'accepte pas les caractères en dehors de 1-9,A-F mais accepte les caractères plus grand que la taille de la grille alors que c'est interdit.
+    \item Le parseur ne gère pas les fichiers vides.
 \end{itemize}
 
 \subsection{Optimisation}
@@ -133,14 +133,15 @@ Je suis parfaitement conscient que cet algorithme est loin d'être optimal, il y
 
 % ------------------------- Consistance de la grille -------------------------
 
-\section{Amélioration apportés après les assignments}
+\section{Amélioration apportés après les séances}
 Depuis la fin des séances de TP, j'ai apporté quelques améliorations à mon projet pour tenter d'améliorer la qualité de mon code.
 \begin{itemize}
-    \item Davantages de commentaires pour éclaircir les points les plus difficiles du programme.
-    \item J'ai chassé les fuites mémoires ce qui n'a pas été une mince affaire, nottament dans le solveur de grille. \newline
+    \item D’avantages de commentaires pour éclaircir les points les plus difficiles du programme.
+    \item J'ai chassé les fuites mémoires ce qui n'a pas été une mince affaire, notamment dans le solveur de grille. \newline
 \end{itemize}
 Cependant, il est évident que la majorité de mon temps sur cette période a été consacré à la conception des fonctionnalités qui ne l'avaient pas encore été.  
 
+\newpage
 % Section : Ressources et outils utilisés
 \section{Ressources et outils utilisés}
 
@@ -152,9 +153,11 @@ Ensuite, les outils IA ont été d'une grande aide, en particulier l'outil de co
 
 Je l'ai mentionné plus tôt mais la librairie CUnit a été un outil très pratique pour effectuer les tests unitaires. J'avais appris à utiliser cet outil lors de ma Licence et donc les tests ont été plutôt rapides à écrire. \\
 
-Les outils de débuggages Valgrind et GDB ont eux aussi été très appréciés lors des phases de débuggage. \\
+Les outils de débuggage Valgrind et GDB ont eux aussi été très appréciés lors des phases de débuggage. \\
 
-L'outil Doxygen m'a permis de générer une documentation pour mon code. Cela ne m'a pas été très utile en soi, mais c'est une bonne pratique que j'ai assimilés et je l'ai donc appliquée à mon projet (pour la beauté du geste)
+L'outil Doxygen m'a permis de générer une documentation pour mon code. Cela ne m'a pas été très utile en soi, mais c'est une bonne pratique que j'ai assimilé et je l'ai donc appliquée à mon projet (pour la beauté du geste) \\
+
+Enfin, certains camarades ont été une ressource utile. Dans mon cas, j'ai principalement collaboré avec Luca POURCEAU dans la réflexion et la conception du solveur et du générateur.
 
 
 

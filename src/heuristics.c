@@ -121,7 +121,11 @@ bool avoid_partition(grid_t *g) {
   bool applied = false;
   for (int i = 0; i < g->size; i++) {
     for (int j = 0; j < g->size; j++) {
+      // For each black cell, we checks the 4 diagonals neighbors
       if (get_color(i, j, g) & BLACK_COLOR) {
+        // If the neighbor is grey, we turn it in black.
+        // After that, we check the consistency. If the consistency is no longer
+        // ok, we can turn the cell in white. Otherwise, ot go back to grey
         if ((!is_index_oob(i - 1, j - 1, g)) &&
             (get_color(i - 1, j - 1, g) & GREY_COLOR)) {
           set_color(i - 1, j - 1, g, BLACK_COLOR);
@@ -133,33 +137,31 @@ bool avoid_partition(grid_t *g) {
             set_color(i - 1, j - 1, g, GREY_COLOR);
           }
         }
-      }
 
-      if ((!is_index_oob(i + 1, j - 1, g)) &&
-          (get_color(i + 1, j - 1, g) & GREY_COLOR)) {
-        set_color(i + 1, j - 1, g, BLACK_COLOR);
-        if (!is_consistent(g)) {
-          set_color(i + 1, j - 1, g, WHITE_COLOR);
-          applied = true;
+        if ((!is_index_oob(i + 1, j - 1, g)) &&
+            (get_color(i + 1, j - 1, g) & GREY_COLOR)) {
+          set_color(i + 1, j - 1, g, BLACK_COLOR);
+          if (!is_consistent(g)) {
+            set_color(i + 1, j - 1, g, WHITE_COLOR);
+            applied = true;
+          }
+          else {
+            set_color(i + 1, j - 1, g, GREY_COLOR);
+          }
         }
-        else {
-          set_color(i + 1, j - 1, g, GREY_COLOR);
-        }
-      }
 
-      if ((!is_index_oob(i - 1, j + 1, g)) &&
-          (get_color(i - 1, j + 1, g) & GREY_COLOR)) {
-        set_color(i - 1, j + 1, g, BLACK_COLOR);
-        if (!is_consistent(g)) {
-          set_color(i - 1, j + 1, g, WHITE_COLOR);
-          applied = true;
+        if ((!is_index_oob(i - 1, j + 1, g)) &&
+            (get_color(i - 1, j + 1, g) & GREY_COLOR)) {
+          set_color(i - 1, j + 1, g, BLACK_COLOR);
+          if (!is_consistent(g)) {
+            set_color(i - 1, j + 1, g, WHITE_COLOR);
+            applied = true;
+          }
+          else {
+            set_color(i - 1, j + 1, g, GREY_COLOR);
+          }
         }
-        else {
-          set_color(i - 1, j + 1, g, GREY_COLOR);
-        }
-      }
 
-      if (get_color(i, j, g) & BLACK_COLOR) {
         if ((!is_index_oob(i + 1, j + 1, g)) &&
             (get_color(i + 1, j + 1, g) & GREY_COLOR)) {
           set_color(i + 1, j + 1, g, BLACK_COLOR);
